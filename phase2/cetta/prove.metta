@@ -1,7 +1,9 @@
 ;; Phase 2 on CeTTa: MeTTa drives Lean, with no Python during search.
 ;;
-;;   cetta --lang petta@1.0.6 prove.metta <name,name,...> <out.jsonl> [depth] [budget] [seconds] [hint,hint,...|auto|auto:K] [lean|metta]
+;;   cetta --lang petta@1.0.6 prove.metta <name,name,...> <out.jsonl> [depth] [budget] [seconds] [hint,hint,...|auto|auto:K] [lean|metta] [dfs|bf]
 ;;
+;; Search: dfs (depth-first, controller.metta; the default) or bf (best-first,
+;; bestfirst.metta).
 ;; Hints: lemma names, or auto (auto:K) for the first 30 (K) chosen per goal
 ;; by ../metta/hints.metta from the library alone, without the goal's proof.
 ;;
@@ -36,6 +38,7 @@
 !(import! &self "lean.metta")
 !(import! &self "host.metta")
 !(import! &self "controller.metta")
+!(import! &self "bestfirst.metta")
 !(import! &self "witness_hints.metta")
 !(import! &self "data/library.metta")
 
@@ -101,7 +104,8 @@
           ($lean (if $metta none (lean:open)))
           ($reset (p2:reset $name $index $depth $budget $seconds $ranking $lean))
           ($st (p2:start $name))
-          ($res (if (== (get-metatype $st) Expression) Fail (prove $st $depth)))
+          ($res (if (== (get-metatype $st) Expression) Fail
+                    (if (== (p2:get search) bf) (bf-prove $st $depth) (prove $st $depth))))
           ($closed (if $metta done (lean:close $lean)))
           ($secs (/ (- (p2:now-ms) $t0) 1000))
           ($script (if (== $res Fail) () $res))
@@ -119,6 +123,7 @@
                   (JsonPair "proved" $proved)
                   (JsonPair "hints" (JsonArray (collapse (match &self (P2Hint $h) (str:symbol->string $h)))))
                   (JsonPair "backend" (p2:text (p2:get backend)))
+                  (JsonPair "search" (p2:text (p2:get search)))
                   (JsonPair "script" (JsonArray (map-atom $script $tac (p2:render $tac))))
                   (JsonPair "tactics" (repr $script))
                   (JsonPair "proof" $proof)
@@ -169,6 +174,7 @@
         ($t0 (p2:now-ms))
         ($hints (p2:hint-arg (p2:arg 5 "")))
         ($backend (str:string->symbol (p2:arg 6 "lean")))
+        ($search (p2:set search (str:string->symbol (p2:arg 7 "dfs"))))
         ($won (p2:run $names $out $depth $budget $seconds $hints $backend)))
    (println! (str:join "" ("MeTTa-driven search on CeTTa proved " (str:number->string $won) "/"
                            (str:number->string (size-atom $names)) " in "

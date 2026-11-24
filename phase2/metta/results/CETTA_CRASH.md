@@ -67,3 +67,12 @@ after the change that records applied lemmas per state):
 `CETTA_GC_BUDGET_MB=8000` crash the same way. Adding one `println!` per step
 (in `p2:metta-try`) makes the same 600-step run finish normally: the fault
 depends on the allocation pattern, not on one step or term, as before.
+
+## Third observation (2026-11-19)
+
+With the discrepancy-search frontier rewritten as one stack per cost level
+(one atom touched per push or pop, no collect-and-sort), the search ran
+3,000 steps (17 human hints) and 5,000 steps (auto:30) without crashing,
+past the earlier crash point at step 314. The same code with auto:20 still
+crashed (SIGSEGV, case1_auto20_lds_crash.log), so the bug is made rarer by
+allocating less, not gone.

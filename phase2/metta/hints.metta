@@ -184,7 +184,23 @@
           ($ranked (hn:from-proofs $sims $T))
           ($all (hn:append (cons-atom $nb $strict)
                   (hn:append $closure (hn:append $single-g (hn:append $single-n $ranked))))))
-     (hn:take (hn:dedup $all ()) $K)))
+     (hn:dedup (hn:append (hn:take (hn:dedup $all ()) $K) (hn:logic-core $T)) ())))
+
+;; The basic logical rules, added to every list: lemmas whose statement uses
+;; connectives only (andI, FalseE, ...) are invisible to the similarity
+;; ranking above, yet nearly every proof needs a few of them. Kept: those
+;; cited by at least (hn:core-min) proofs of the library before $T.
+(= (hn:core-min) 40)
+(= (hn:logic-core $T)
+   (let* (($logic (sort-atom (collapse (match &hn (Idx $n $i $k)
+                    (if (and (< $i $T) (and (hn:lemma? $n) (== (hn:nongen (hn:stmt $n)) ()))) $n (empty))))))
+          ($cites (collapse (match &lib (MkIndexed $j (MkTheorem $m $p $t))
+                    (if (< $j $T)
+                        (let $u (hn:inter (hn:consts $p) $logic) (superpose $u))
+                        (empty))))))
+     (filter-atom $logic $n (>= (hn:count $n $cites 0) (hn:core-min)))))
+(= (hn:count $x $l $acc)
+   (if (== $l ()) $acc (hn:count $x (cdr-atom $l) (if (== (car-atom $l) $x) (+ $acc 1) $acc))))
 
 ;; Lists in order (union-atom does not keep it).
 (= (hn:append $a $b)

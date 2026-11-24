@@ -88,17 +88,95 @@
 ;;  7. stronger finishing tactics (unfolding the goal's definitions, then
 ;;     with the top facts of Search)
 (= (candidates $st $g)
-   (let* (($hyps (union-atom (hyp-steps $st $g) (hint-steps $g)))
+   (let* (($rel (p2:relevant $g))
+          ($ctx (p2:state-symbols $st $g $rel))
+          ($hint (hint-steps $g))
+          ($hgood (filter-atom $hint $ht (not (p2:stray-step? $ht $rel))))
+          ($hstray (filter-atom $hint $hu (p2:stray-step? $hu $rel)))
+          ($hyps (union-atom (hyp-steps $st $g) $hgood))
           ($close (closers $st $g))
           ($forward (union-atom (hint-rewrite-steps $st) (forward-steps $st)))
           ($lemmas (lemma-steps $g))
           ($iffs (iff-steps $g))
-          ($unfold (unfold-steps $g)))
-     (concat $hyps (p2:in-order $st (union-atom (hint-forward-steps $st) (first-of $close)))
+          ($unfold (unfold-steps $g))
+          ($hf (p2:in-order $st (hint-forward-steps $st)))
+          ($fw (p2:in-order $st $forward))
+          ($late (union-atom $hstray (union-atom (p2:irrelevant $hf $rel $ctx) (p2:irrelevant $fw $rel $ctx)))))
+     (concat $hyps (union-atom (p2:relevant-only $hf $rel $ctx) (first-of $close))
              (witness-steps $st $g True)
-             (p2:in-order $st $forward) $lemmas (union-atom (union-atom (hint-rewrite-rev-steps $st) (split-steps $st))
+             (p2:relevant-only $fw $rel $ctx) $lemmas (union-atom (union-atom (hint-rewrite-rev-steps $st) (split-steps $st))
                                           (union-atom $iffs $unfold))
-             (union-atom (rest-of $close) (witness-steps $st $g False)))))
+             (union-atom $late (union-atom (rest-of $close) (witness-steps $st $g False))))))
+
+;; A hinted lemma applied backward is a detour when one of its hypotheses,
+;; which become the new goals, mentions a constant outside the goal's
+;; relevance set: SingE (x in {y} -> x = y) fits every equation goal but
+;; turns it into a membership in a singleton nothing else is about. Such
+;; steps are tried after everything else (not dropped).
+(= (p2:stray-step? $t $rel)
+   (case $t (((Apply $n) (p2:strays? $n $rel)) ($o false))))
+(= (p2:strays? $n $rel)
+   (let $ps (collapse (match &self (Hyps $n $i $pats) $pats))
+     (if (== $ps ()) false (p2:any-outside (p2:symbols (car-atom $ps)) $rel))))
+(= (p2:any-outside $xs $rel)
+   (if (== $xs ()) false
+     (if (p2:member (car-atom $xs) $rel) (p2:any-outside (cdr-atom $xs) $rel) true)))
+
+;; Relevance of a new fact to the goal: the symbols of the goal, then, for
+;; each hinted lemma concluding a relevant symbol, the heads of its
+;; hypotheses (nat_p, since nat_p x -> x in omega), until nothing is added.
+;; A fact added forward (have) whose head is not relevant is tried after
+;; everything else. Other steps are unaffected.
+(= (p2:relevant $g) (p2:rel-close (unique-atom (p2:symbols $g))))
+(= (p2:rel-close $r)
+   (let $new (unique-atom (union-atom $r
+               (collapse (match &self (P2Hint $l)
+                 (match &self (Lemma $l $i $nh $c)
+                   (if (and (p2:member (head-of $c) $r) (p2:eq-fits? $c $r))
+                       (match &self (Hyps $l $j $pats)
+                         (let $heads (filter-atom (map-atom $pats $p (head-of $p)) $h
+                                       (== (get-metatype $h) Symbol))
+                           (superpose $heads)))
+                       (empty)))))))
+     (if (== (size-atom $new) (size-atom $r)) $r (p2:rel-close $new))))
+;; A fact added forward is relevant when its head is, and it is not a
+;; closure step that invents a term: a lemma P x -> P (f x) (conclusion head
+;; = a hypothesis head) whose f occurs neither in its hypotheses nor anywhere
+;; in the state. omega_ordsucc (x in omega -> ordsucc x in omega) passes the
+;; head test but builds ordsucc x, ordsucc (ordsucc x), ... that nothing asks
+;; for; quotient_remainder_nat also brings new symbols (add_nat, mul_nat) but
+;; concludes an existential, not another fact of its hypotheses' kind.
+;; An equation lemma extends the relevance set only when one of its sides
+;; uses relevant symbols only: every equation fits an equation goal, and
+;; minus_add_SNo_distr would otherwise pull in SNo, then ordinal, ...
+(= (p2:eq-fits? $c $r)
+   (case $c
+     (((eq $ty $lhs $rhs) (or (p2:all-in (p2:symbols $lhs) $r) (p2:all-in (p2:symbols $rhs) $r)))
+      ($other true))))
+(= (p2:all-in $xs $r)
+   (if (== $xs ()) true (if (p2:member (car-atom $xs) $r) (p2:all-in (cdr-atom $xs) $r) false)))
+
+(= (p2:fact-relevant? $t $rel $ctx)
+   (case $t
+     (((Have $f $e)
+       (let $l (car-atom $e)
+         (case (collapse (match &self (Lemma $l $i $nh $c) $c))
+           ((($c1) (and (p2:member (head-of $c1) $rel) (not (p2:invents? $l $c1 $ctx))))
+            ($o true)))))
+      ($o true))))
+(= (p2:invents? $l $c $ctx)
+   (let* (($hs (collapse (match &self (Hyps $l $j $pats) $pats)))
+          ($hsyms (if (== $hs ()) () (p2:symbols (car-atom $hs))))
+          ($new (filter-atom (p2:symbols $c) $s
+                  (not (or (p2:member $s $hsyms) (or (p2:member $s $ctx) (p2:member $s (hn:generic))))))))
+     (and (not (== $new ()))
+          (p2:member (head-of $c) (map-atom (if (== $hs ()) () (car-atom $hs)) $p (head-of $p))))))
+(= (p2:state-symbols $st $g $rel)
+   (let $fs (lean-facts $st)
+     (unique-atom (foldl-atom $fs (union-atom $rel (p2:symbols $g)) $acc $x
+                    (let ($n $t) $x (union-atom $acc (p2:symbols $t)))))))
+(= (p2:relevant-only $ts $rel $ctx) (filter-atom $ts $t (p2:fact-relevant? $t $rel $ctx)))
+(= (p2:irrelevant $ts $rel $ctx) (filter-atom $ts $t (not (p2:fact-relevant? $t $rel $ctx))))
 
 ;; Adding a fact (have) and rewriting inside a fact commute with each other:
 ;; "A; B" and "B; A" reach the same state. So two such steps in a row are
