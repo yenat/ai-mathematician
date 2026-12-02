@@ -1,0 +1,375 @@
+{"name": "andI", "index": 37, "proved": true, "secs": 6.55, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 _b0) (\u03bb (: _b3 _b1) (\u03bb (: _b4 Prop) (\u03bb (: _b5 (-> _b0 (-> _b1 _b4))) (_b5 _b2 _b3)))))))"}
+{"name": "orIL", "index": 38, "proved": true, "secs": 6.14, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 _b0) (\u03bb (: _b3 Prop) (\u03bb (: _b4 (-> _b0 _b3)) (\u03bb (: _b5 (-> _b1 _b3)) (_b4 _b2)))))))"}
+{"name": "orIR", "index": 39, "proved": true, "secs": 6.24, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 _b1) (\u03bb (: _b3 Prop) (\u03bb (: _b4 (-> _b0 _b3)) (\u03bb (: _b5 (-> _b1 _b3)) (_b5 _b2)))))))"}
+{"name": "iffI", "index": 40, "proved": true, "secs": 7.22, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (-> _b0 _b1)) (\u03bb (: _b3 (-> _b1 _b0)) (andI (-> _b0 _b1) (-> _b1 _b0) (\u03bb (: _b4 _b0) (_b2 _b4)) (\u03bb (: _b4 _b1) (_b3 _b4)))))))"}
+{"name": "pred_ext", "index": 41, "proved": true, "secs": 6.19, "depth": 2, "proof": "(\u03bb (: _b0 (-> set Prop)) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 (\u2200 (: _b2 set) (iff (_b0 _b2) (_b1 _b2)))) (func_ext set Prop _b0 _b1 (\u03bb (: _b3 set) (prop_ext (_b0 _b3) (_b1 _b3) (_b2 _b3)))))))"}
+{"name": "EmptyE", "index": 43, "proved": true, "secs": 6.4, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (In _b0 meg_Empty)) (EmptyAx (\u03bb (: _b2 Prop) (\u03bb (: _b3 (\u2200 (: _b3 set) (-> ((\u03bb (: _b4 set) (In _b4 meg_Empty)) _b3) _b2))) (_b3 _b0 _b1))))))"}
+{"name": "PowerI", "index": 44, "proved": true, "secs": 6.54, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (Subq _b1 _b0)) (PowerEq _b0 _b1 (In _b1 (Power _b0)) (\u03bb (: _b3 (-> (In _b1 (Power _b0)) (Subq _b1 _b0))) (\u03bb (: _b4 (-> (Subq _b1 _b0) (In _b1 (Power _b0)))) (_b4 _b2)))))))"}
+{"name": "Subq_Empty", "index": 45, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "Empty_In_Power", "index": 46, "proved": true, "secs": 6.65, "depth": 1, "proof": "(\u03bb (: _b0 set) (PowerI _b0 meg_Empty (Subq_Empty _b0)))"}
+{"name": "xm", "index": 47, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "FalseE", "index": 48, "proved": true, "secs": 6.17, "depth": 1, "proof": "(\u03bb (: _b0 meg_False) (\u03bb (: _b1 Prop) (_b0 _b1)))"}
+{"name": "andEL", "index": 49, "proved": true, "secs": 6.25, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (meg_and _b0 _b1)) (_b2 _b0 (\u03bb (: _b3 _b0) (\u03bb (: _b4 _b1) _b3))))))"}
+{"name": "andER", "index": 50, "proved": true, "secs": 6.7, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (meg_and _b0 _b1)) (_b2 _b1 (\u03bb (: _b3 _b0) (\u03bb (: _b4 _b1) _b4))))))"}
+{"name": "and3I", "index": 51, "proved": true, "secs": 6.95, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 _b0) (\u03bb (: _b4 _b1) (\u03bb (: _b5 _b2) (andI (meg_and _b0 _b1) _b2 (andI _b0 _b1 _b3 _b4) _b5)))))))"}
+{"name": "and3E", "index": 52, "proved": true, "secs": 6.19, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 (meg_and (meg_and _b0 _b1) _b2)) (\u03bb (: _b4 Prop) (\u03bb (: _b5 (-> _b0 (-> _b1 (-> _b2 _b4)))) (_b5 (andEL _b0 _b1 (andEL (meg_and _b0 _b1) _b2 _b3)) (andER _b0 _b1 (andEL (meg_and _b0 _b1) _b2 _b3)) (andER (meg_and _b0 _b1) _b2 _b3))))))))"}
+{"name": "or3I1", "index": 53, "proved": true, "secs": 6.26, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 _b0) (orIL (meg_or _b0 _b1) _b2 (orIL _b0 _b1 _b3))))))"}
+{"name": "or3I2", "index": 54, "proved": true, "secs": 6.55, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 _b1) (orIL (meg_or _b0 _b1) _b2 (orIR _b0 _b1 _b3))))))"}
+{"name": "or3I3", "index": 55, "proved": true, "secs": 6.78, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 _b2) (orIR (meg_or _b0 _b1) _b2 _b3)))))"}
+{"name": "or3E", "index": 56, "proved": true, "secs": 6.95, "depth": 3, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 (meg_or (meg_or _b0 _b1) _b2)) (\u03bb (: _b4 Prop) (\u03bb (: _b5 (-> _b0 _b4)) (\u03bb (: _b6 (-> _b1 _b4)) (\u03bb (: _b7 (-> _b2 _b4)) (_b3 _b4 (\u03bb (: _b8 (meg_or _b0 _b1)) (_b8 _b4 (\u03bb (: _b9 _b0) (_b5 _b9)) (\u03bb (: _b9 _b1) (_b6 _b9)))) (\u03bb (: _b8 _b2) (_b7 _b8)))))))))))"}
+{"name": "and4I", "index": 57, "proved": true, "secs": 6.97, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 Prop) (\u03bb (: _b4 _b0) (\u03bb (: _b5 _b1) (\u03bb (: _b6 _b2) (\u03bb (: _b7 _b3) (andI (meg_and (meg_and _b0 _b1) _b2) _b3 (and3I _b0 _b1 _b2 _b4 _b5 _b6) _b7)))))))))"}
+{"name": "and5I", "index": 58, "proved": true, "secs": 6.65, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 Prop) (\u03bb (: _b4 Prop) (\u03bb (: _b5 _b0) (\u03bb (: _b6 _b1) (\u03bb (: _b7 _b2) (\u03bb (: _b8 _b3) (\u03bb (: _b9 _b4) (andI (meg_and (meg_and (meg_and _b0 _b1) _b2) _b3) _b4 (and4I _b0 _b1 _b2 _b3 _b5 _b6 _b7 _b8) _b9)))))))))))"}
+{"name": "and6I", "index": 59, "proved": true, "secs": 7.71, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 Prop) (\u03bb (: _b4 Prop) (\u03bb (: _b5 Prop) (\u03bb (: _b6 _b0) (\u03bb (: _b7 _b1) (\u03bb (: _b8 _b2) (\u03bb (: _b9 _b3) (\u03bb (: _b10 _b4) (\u03bb (: _b11 _b5) (andI (meg_and (meg_and (meg_and (meg_and _b0 _b1) _b2) _b3) _b4) _b5 (and5I _b0 _b1 _b2 _b3 _b4 _b6 _b7 _b8 _b9 _b10) _b11)))))))))))))"}
+{"name": "and7I", "index": 60, "proved": true, "secs": 8.88, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 Prop) (\u03bb (: _b3 Prop) (\u03bb (: _b4 Prop) (\u03bb (: _b5 Prop) (\u03bb (: _b6 Prop) (\u03bb (: _b7 _b0) (\u03bb (: _b8 _b1) (\u03bb (: _b9 _b2) (\u03bb (: _b10 _b3) (\u03bb (: _b11 _b4) (\u03bb (: _b12 _b5) (\u03bb (: _b13 _b6) (andI (meg_and (meg_and (meg_and (meg_and (meg_and _b0 _b1) _b2) _b3) _b4) _b5) _b6 (and6I _b0 _b1 _b2 _b3 _b4 _b5 _b7 _b8 _b9 _b10 _b11 _b12) _b13)))))))))))))))"}
+{"name": "not_or_and_demorgan", "index": 61, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "not_ex_all_demorgan_i", "index": 62, "proved": true, "secs": 9.6, "depth": 2, "proof": "(\u03bb (: _b0 (-> set Prop)) (\u03bb (: _b1 (meg_not (ex set (\u03bb (: _b1 set) (_b0 _b1))))) (\u03bb (: _b2 set) (\u03bb (: _b3 (_b0 _b2)) (_b1 (\u03bb (: _b4 Prop) (\u03bb (: _b5 (\u2200 (: _b5 set) (-> ((\u03bb (: _b6 set) (_b0 _b6)) _b5) _b4))) (_b5 _b2 _b3))))))))"}
+{"name": "iffEL", "index": 63, "proved": true, "secs": 6.29, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (iff _b0 _b1)) (\u03bb (: _b3 _b0) (andEL (-> _b0 _b1) (-> _b1 _b0) _b2 _b3)))))"}
+{"name": "iffER", "index": 64, "proved": true, "secs": 6.55, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (iff _b0 _b1)) (\u03bb (: _b3 _b1) (andER (-> _b0 _b1) (-> _b1 _b0) _b2 _b3)))))"}
+{"name": "iff_refl", "index": 65, "proved": true, "secs": 6.42, "depth": 1, "proof": "(\u03bb (: _b0 Prop) (iffI _b0 _b0 (\u03bb (: _b1 _b0) _b1) (\u03bb (: _b1 _b0) _b1)))"}
+{"name": "iff_sym", "index": 66, "proved": true, "secs": 7.88, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (iff _b0 _b1)) (iffI _b1 _b0 (\u03bb (: _b3 _b1) (iffER _b0 _b1 _b2 _b3)) (\u03bb (: _b3 _b0) (iffEL _b0 _b1 _b2 _b3))))))"}
+{"name": "iff_trans", "index": 67, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "eq_i_tra", "index": 68, "proved": true, "secs": 6.42, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (eq set _b0 _b1)) (\u03bb (: _b4 (eq set _b1 _b2)) (_b4 (\u03bb (: _b5 set) (\u03bb (: _b6 set) (eq set _b0 _b5))) _b3))))))"}
+{"name": "neq_i_sym", "index": 69, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Eps_i_ex", "index": 70, "proved": false, "secs": 6.4, "stop": "depth 4"}
+{"name": "prop_ext_2", "index": 71, "proved": true, "secs": 8.88, "depth": 3, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (-> _b0 _b1)) (\u03bb (: _b3 (-> _b1 _b0)) (prop_ext _b0 _b1 (iffI _b0 _b1 (\u03bb (: _b4 _b0) (_b2 _b4)) (\u03bb (: _b4 _b1) (_b3 _b4))))))))"}
+{"name": "Subq_ref", "index": 72, "proved": true, "secs": 6.26, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (In _b1 _b0)) _b2)))"}
+{"name": "Subq_tra", "index": 73, "proved": true, "secs": 6.47, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (Subq _b0 _b1)) (\u03bb (: _b4 (Subq _b1 _b2)) (\u03bb (: _b5 set) (\u03bb (: _b6 (In _b5 _b0)) (_b4 _b5 (_b3 _b5 _b6)))))))))"}
+{"name": "Empty_Subq_eq", "index": 74, "proved": true, "secs": 6.66, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (Subq _b0 meg_Empty)) (set_ext _b0 meg_Empty _b1 (Subq_Empty _b0))))"}
+{"name": "Empty_eq", "index": 75, "proved": true, "secs": 7.3, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (\u2200 (: _b1 set) (nIn _b1 _b0))) (set_ext _b0 meg_Empty (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (_b1 _b2 _b3 (In _b2 meg_Empty)))) (iffEL (In meg_Empty (Power _b0)) (Subq meg_Empty _b0) (PowerEq _b0 meg_Empty) (Empty_In_Power _b0)))))"}
+{"name": "UnionI", "index": 76, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "UnionE", "index": 77, "proved": true, "secs": 5.71, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (In _b1 (Union _b0))) (iffEL (In _b1 (Union _b0)) (ex set (\u03bb (: _b3 set) (meg_and (In _b1 _b3) (In _b3 _b0)))) (UnionEq _b0 _b1) _b2))))"}
+{"name": "UnionE_impred", "index": 78, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "PowerE", "index": 79, "proved": true, "secs": 6.71, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (In _b1 (Power _b0))) (iffEL (In _b1 (Power _b0)) (Subq _b1 _b0) (PowerEq _b0 _b1) _b2))))"}
+{"name": "Self_In_Power", "index": 80, "proved": true, "secs": 7.15, "depth": 1, "proof": "(\u03bb (: _b0 set) (iffER (In _b0 (Power _b0)) (Subq _b0 _b0) (PowerEq _b0 _b0) (Subq_ref _b0)))"}
+{"name": "dneg", "index": 81, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "not_all_ex_demorgan_i", "index": 82, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "eq_or_nand", "index": 83, "proved": false, "secs": 11.92, "stop": "depth 4"}
+{"name": "exactly1of2_I1", "index": 85, "proved": true, "secs": 6.96, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 _b0) (\u03bb (: _b3 (meg_not _b1)) (orIL (meg_and _b0 (meg_not _b1)) (meg_and (meg_not _b0) _b1) (andI _b0 (meg_not _b1) _b2 _b3))))))"}
+{"name": "exactly1of2_I2", "index": 86, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "exactly1of2_E", "index": 87, "proved": true, "secs": 8.82, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (exactly1of2 _b0 _b1)) (\u03bb (: _b3 Prop) (\u03bb (: _b4 (-> _b0 (-> (meg_not _b1) _b3))) (\u03bb (: _b5 (-> (meg_not _b0) (-> _b1 _b3))) (_b2 _b3 (\u03bb (: _b6 (meg_and _b0 (meg_not _b1))) (_b4 (andEL _b0 (meg_not _b1) _b6) (andER _b0 (meg_not _b1) _b6))) (\u03bb (: _b6 (meg_and (meg_not _b0) _b1)) (_b5 (andEL (meg_not _b0) _b1 _b6) (andER (meg_not _b0) _b1 _b6))))))))))"}
+{"name": "exactly1of2_or", "index": 88, "proved": true, "secs": 7.84, "depth": 2, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (exactly1of2 _b0 _b1)) (_b2 (meg_or _b0 _b1) (\u03bb (: _b3 (meg_and _b0 (meg_not _b1))) (orIL _b0 _b1 (andEL _b0 (meg_not _b1) _b3))) (\u03bb (: _b3 (meg_and (meg_not _b0) _b1)) (orIR _b0 _b1 (andER (meg_not _b0) _b1 _b3)))))))"}
+{"name": "ReplI", "index": 89, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ReplE", "index": 90, "proved": true, "secs": 7.21, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set set)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (Repl _b0 (\u03bb (: _b3 set) (_b1 _b3))))) (iffEL (In _b2 (Repl _b0 (\u03bb (: _b4 set) (_b1 _b4)))) (ex set (\u03bb (: _b4 set) (meg_and (In _b4 _b0) (eq set _b2 (_b1 _b4))))) (ReplEq _b0 _b1 _b2) _b3)))))"}
+{"name": "ReplE_impred", "index": 91, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ReplE'", "index": 92, "proved": false, "secs": 7.16, "stop": "depth 4"}
+{"name": "Repl_Empty", "index": 93, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ReplEq_ext_sub", "index": 94, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ReplEq_ext", "index": 95, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "Repl_inv_eq", "index": 96, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "Repl_invol_eq", "index": 97, "proved": true, "secs": 11.75, "depth": 2, "proof": "(\u03bb (: _b0 (-> set Prop)) (\u03bb (: _b1 (-> set set)) (\u03bb (: _b2 (\u2200 (: _b2 set) (-> (_b0 _b2) (eq set (_b1 (_b1 _b2)) _b2)))) (\u03bb (: _b3 set) (\u03bb (: _b4 (\u2200 (: _b4 set) (-> (In _b4 _b3) (_b0 _b4)))) (Repl_inv_eq _b0 _b1 _b1 (\u03bb (: _b5 set) (\u03bb (: _b6 (_b0 _b5)) (_b2 _b5 _b6))) _b3 (\u03bb (: _b5 set) (\u03bb (: _b6 (In _b5 _b3)) (_b4 _b5 _b6)))))))))"}
+{"name": "If_i_correct", "index": 99, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "If_i_0", "index": 100, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "If_i_1", "index": 101, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "If_i_or", "index": 102, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "UPairE", "index": 104, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "UPairI1", "index": 105, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "UPairI2", "index": 106, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "SingI", "index": 108, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "SingE", "index": 109, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "binunionI1", "index": 111, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "binunionI2", "index": 112, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "binunionE", "index": 113, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "binunionE'", "index": 114, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "binunion_asso", "index": 115, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "binunion_com_Subq", "index": 116, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "binunion_com", "index": 117, "proved": true, "secs": 6.72, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (set_ext (binunion _b0 _b1) (binunion _b1 _b0) (binunion_com_Subq _b0 _b1) (binunion_com_Subq _b1 _b0))))"}
+{"name": "binunion_idl", "index": 118, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "binunion_idr", "index": 119, "proved": true, "secs": 7.38, "depth": 1, "proof": "(\u03bb (: _b0 set) (eq_i_tra (binunion _b0 meg_Empty) (binunion meg_Empty _b0) _b0 (binunion_com _b0 meg_Empty) (binunion_idl _b0)))"}
+{"name": "binunion_Subq_1", "index": 120, "proved": true, "secs": 9.54, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (binunionI1 _b0 _b1 _b2 _b3)))))"}
+{"name": "binunion_Subq_2", "index": 121, "proved": true, "secs": 8.58, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b1)) (Subq_tra _b1 (binunion _b1 _b0) (binunion _b0 _b1) (binunion_Subq_1 _b1 _b0) (binunion_com_Subq _b1 _b0) _b2 _b3)))))"}
+{"name": "binunion_Subq_min", "index": 122, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "Subq_binunion_eq", "index": 123, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "famunionI", "index": 126, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "famunionE", "index": 127, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "famunionE_impred", "index": 128, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "famunion_Empty", "index": 129, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "famunion_Subq", "index": 130, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "famunion_ext", "index": 131, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "SepI", "index": 133, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "SepE", "index": 134, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "SepE1", "index": 135, "proved": true, "secs": 9.72, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (Sep _b0 (\u03bb (: _b3 set) (_b1 _b3))))) (andEL (In _b2 _b0) (_b1 _b2) (SepE _b0 _b1 _b2 _b3))))))"}
+{"name": "SepE2", "index": 136, "proved": false, "secs": 7.44, "stop": "depth 4"}
+{"name": "Sep_Empty", "index": 137, "proved": true, "secs": 10.74, "depth": 2, "proof": "(\u03bb (: _b0 (-> set Prop)) (set_ext (Sep meg_Empty (\u03bb (: _b1 set) (_b0 _b1))) meg_Empty (\u03bb (: _b1 set) (\u03bb (: _b2 (In _b1 (Sep meg_Empty (\u03bb (: _b2 set) (_b0 _b2))))) (andEL (In _b1 meg_Empty) (_b0 _b1) (SepE meg_Empty _b0 _b1 _b2)))) (iffEL (In meg_Empty (Power (Sep meg_Empty (\u03bb (: _b1 set) (_b0 _b1))))) (Subq meg_Empty (Sep meg_Empty (\u03bb (: _b1 set) (_b0 _b1)))) (PowerEq (Sep meg_Empty (\u03bb (: _b1 set) (_b0 _b1))) meg_Empty) (Empty_In_Power (Sep meg_Empty (\u03bb (: _b1 set) (_b0 _b1)))))))"}
+{"name": "Sep_Subq", "index": 138, "proved": true, "secs": 9.71, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (Sep _b0 (\u03bb (: _b3 set) (_b1 _b3))))) (andEL (In _b2 _b0) (_b1 _b2) (SepE _b0 _b1 _b2 _b3))))))"}
+{"name": "Sep_In_Power", "index": 139, "proved": true, "secs": 7.33, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (iffER (In (Sep _b0 (\u03bb (: _b2 set) (_b1 _b2))) (Power _b0)) (Subq (Sep _b0 (\u03bb (: _b2 set) (_b1 _b2))) _b0) (PowerEq _b0 (Sep _b0 (\u03bb (: _b2 set) (_b1 _b2)))) (Sep_Subq _b0 _b1))))"}
+{"name": "ReplSepI", "index": 141, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ReplSepE", "index": 142, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ReplSepE_impred", "index": 143, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "binintersectI", "index": 145, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "binintersectE", "index": 146, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "binintersectE1", "index": 147, "proved": true, "secs": 10.48, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (binintersect _b0 _b1))) (andEL (In _b2 _b0) (In _b2 _b1) (binintersectE _b0 _b1 _b2 _b3))))))"}
+{"name": "binintersectE2", "index": 148, "proved": true, "secs": 9.99, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (binintersect _b0 _b1))) (andER (In _b2 _b0) (In _b2 _b1) (binintersectE _b0 _b1 _b2 _b3))))))"}
+{"name": "binintersect_Subq_1", "index": 149, "proved": true, "secs": 10.93, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (binintersect _b0 _b1))) (andEL (In _b2 _b0) (In _b2 _b1) (binintersectE _b0 _b1 _b2 _b3))))))"}
+{"name": "binintersect_Subq_2", "index": 150, "proved": true, "secs": 10.86, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (binintersect _b0 _b1))) (andER (In _b2 _b0) (In _b2 _b1) (binintersectE _b0 _b1 _b2 _b3))))))"}
+{"name": "binintersect_Subq_eq_1", "index": 151, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "binintersect_Subq_max", "index": 152, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "binintersect_com_Subq", "index": 153, "proved": true, "secs": 9.16, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (binintersect_Subq_max _b1 _b0 (binintersect _b0 _b1) (binintersect_Subq_2 _b0 _b1) (binintersect_Subq_1 _b0 _b1))))"}
+{"name": "binintersect_com", "index": 154, "proved": true, "secs": 7.66, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (set_ext (binintersect _b0 _b1) (binintersect _b1 _b0) (binintersect_com_Subq _b0 _b1) (binintersect_com_Subq _b1 _b0))))"}
+{"name": "setminusI", "index": 156, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "setminusE", "index": 157, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "setminusE1", "index": 158, "proved": true, "secs": 11.48, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (setminus _b0 _b1))) (andEL (In _b2 _b0) (nIn _b2 _b1) (setminusE _b0 _b1 _b2 _b3))))))"}
+{"name": "setminusE2", "index": 159, "proved": true, "secs": 7.22, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (setminus _b0 _b1))) (andER (In _b2 _b0) (nIn _b2 _b1) (setminusE _b0 _b1 _b2 _b3))))))"}
+{"name": "setminus_Subq", "index": 160, "proved": true, "secs": 12.68, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (setminus _b0 _b1))) (andEL (In _b2 _b0) (nIn _b2 _b1) (setminusE _b0 _b1 _b2 _b3))))))"}
+{"name": "setminus_In_Power", "index": 161, "proved": true, "secs": 8.26, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (iffER (In (setminus _b0 _b1) (Power _b0)) (Subq (setminus _b0 _b1) _b0) (PowerEq _b0 (setminus _b0 _b1)) (setminus_Subq _b0 _b1))))"}
+{"name": "binunion_remove1_eq", "index": 162, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_irref", "index": 163, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "In_no2cycle", "index": 164, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordsuccI1", "index": 166, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ordsuccI2", "index": 167, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ordsuccE", "index": 168, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "neq_0_ordsucc", "index": 169, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "neq_ordsucc_0", "index": 170, "proved": true, "secs": 6.87, "depth": 1, "proof": "(\u03bb (: _b0 set) (neq_i_sym meg_Empty (ordsucc _b0) (neq_0_ordsucc _b0)))"}
+{"name": "ordsucc_inj", "index": 171, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_0_1", "index": 172, "proved": true, "secs": 7.05, "depth": 1, "proof": "(iffEL (In (ordsucc meg_Empty) (Power (ordsucc meg_Empty))) (Subq (ordsucc meg_Empty) (ordsucc meg_Empty)) (PowerEq (ordsucc meg_Empty) (ordsucc meg_Empty)) (Self_In_Power (ordsucc meg_Empty)) meg_Empty (ordsuccI2 meg_Empty))"}
+{"name": "In_0_2", "index": 173, "proved": true, "secs": 9.0, "depth": 1, "proof": "(Subq_tra (ordsucc meg_Empty) (ordsucc (ordsucc meg_Empty)) (ordsucc (ordsucc meg_Empty)) (ordsuccI1 (ordsucc meg_Empty)) (Subq_ref (ordsucc (ordsucc meg_Empty))) meg_Empty (ordsuccI2 meg_Empty))"}
+{"name": "In_1_2", "index": 174, "proved": true, "secs": 7.8, "depth": 1, "proof": "(iffEL (In (ordsucc (ordsucc meg_Empty)) (Power (ordsucc (ordsucc meg_Empty)))) (Subq (ordsucc (ordsucc meg_Empty)) (ordsucc (ordsucc meg_Empty))) (PowerEq (ordsucc (ordsucc meg_Empty)) (ordsucc (ordsucc meg_Empty))) (Self_In_Power (ordsucc (ordsucc meg_Empty))) (ordsucc meg_Empty) (ordsuccI2 (ordsucc meg_Empty)))"}
+{"name": "nat_0", "index": 176, "proved": true, "secs": 7.47, "depth": 1, "proof": "(\u03bb (: _b0 (-> set Prop)) (\u03bb (: _b1 (_b0 meg_Empty)) (\u03bb (: _b2 (\u2200 (: _b2 set) (-> (_b0 _b2) (_b0 (ordsucc _b2))))) _b1)))"}
+{"name": "nat_ordsucc", "index": 177, "proved": true, "secs": 7.21, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (nat_p _b0)) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (_b2 meg_Empty)) (\u03bb (: _b4 (\u2200 (: _b4 set) (-> (_b2 _b4) (_b2 (ordsucc _b4))))) (_b1 (\u03bb (: _b5 set) (_b2 (ordsucc _b5))) (_b4 meg_Empty _b3) (\u03bb (: _b5 set) (\u03bb (: _b6 ((\u03bb (: _b6 set) (_b2 (ordsucc _b6))) _b5)) (_b4 (ordsucc _b5) _b6)))))))))"}
+{"name": "nat_1", "index": 178, "proved": true, "secs": 7.37, "depth": 1, "proof": "(nat_ordsucc meg_Empty nat_0)"}
+{"name": "nat_2", "index": 179, "proved": true, "secs": 6.97, "depth": 1, "proof": "(nat_ordsucc (ordsucc meg_Empty) nat_1)"}
+{"name": "nat_0_in_ordsucc", "index": 180, "proved": true, "secs": 15.76, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (nat_p _b0)) (_b1 (\u03bb (: _b2 set) (In meg_Empty (ordsucc _b2))) (iffEL (In (ordsucc meg_Empty) (Power (ordsucc meg_Empty))) (Subq (ordsucc meg_Empty) (ordsucc meg_Empty)) (PowerEq (ordsucc meg_Empty) (ordsucc meg_Empty)) (Self_In_Power (ordsucc meg_Empty)) meg_Empty (ordsuccI2 meg_Empty)) (\u03bb (: _b2 set) (\u03bb (: _b3 ((\u03bb (: _b3 set) (In meg_Empty (ordsucc _b3))) _b2)) (Subq_tra (ordsucc _b2) (ordsucc (ordsucc _b2)) (ordsucc (ordsucc _b2)) (ordsuccI1 (ordsucc _b2)) (Subq_ref (ordsucc (ordsucc _b2))) meg_Empty _b3))))))"}
+{"name": "nat_ordsucc_in_ordsucc", "index": 181, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "nat_ind", "index": 182, "proved": false, "secs": 6.74, "stop": "depth 4"}
+{"name": "nat_complete_ind", "index": 183, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "nat_inv_impred", "index": 184, "proved": false, "secs": 7.38, "stop": "depth 4"}
+{"name": "nat_inv", "index": 185, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "nat_p_trans", "index": 186, "proved": false, "secs": 8.7, "stop": "depth 4"}
+{"name": "nat_trans", "index": 187, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "nat_ordsucc_trans", "index": 188, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "form100_63_surjCantor", "index": 190, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "form100_63_injCantor", "index": 192, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "injI", "index": 193, "proved": true, "secs": 19.95, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (-> set set)) (\u03bb (: _b3 (\u2200 (: _b3 set) (-> (In _b3 _b0) (In (_b2 _b3) _b1)))) (\u03bb (: _b4 (\u2200 (: _b4 set) (-> (In _b4 _b0) (\u2200 (: _b6 set) (-> (In _b6 _b0) (-> (eq set (_b2 _b4) (_b2 _b6)) (eq set _b4 _b6))))))) (andI (\u2200 (: _b5 set) (-> (In _b5 _b0) (In (_b2 _b5) _b1))) (\u2200 (: _b5 set) (-> (In _b5 _b0) (\u2200 (: _b7 set) (-> (In _b7 _b0) (-> (eq set (_b2 _b5) (_b2 _b7)) (eq set _b5 _b7)))))) (\u03bb (: _b5 set) (\u03bb (: _b6 (In _b5 _b0)) (_b3 _b5 _b6))) (\u03bb (: _b5 set) (\u03bb (: _b6 (In _b5 _b0)) (\u03bb (: _b7 set) (\u03bb (: _b8 (In _b7 _b0)) (\u03bb (: _b9 (eq set (_b2 _b5) (_b2 _b7))) (_b4 _b5 _b6 _b7 _b8 _b9))))))))))))"}
+{"name": "inj_comp", "index": 194, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "bijI", "index": 196, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "bijE", "index": 197, "proved": true, "secs": 8.18, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (-> set set)) (\u03bb (: _b3 (bij _b0 _b1 _b2)) (\u03bb (: _b4 Prop) (\u03bb (: _b5 (-> (\u2200 (: _b5 set) (-> (In _b5 _b0) (In (_b2 _b5) _b1))) (-> (\u2200 (: _b6 set) (-> (In _b6 _b0) (\u2200 (: _b8 set) (-> (In _b8 _b0) (-> (eq set (_b2 _b6) (_b2 _b8)) (eq set _b6 _b8)))))) (-> (\u2200 (: _b7 set) (-> (In _b7 _b1) (ex set (\u03bb (: _b9 set) (meg_and (In _b9 _b0) (eq set (_b2 _b9) _b7)))))) _b4)))) (_b5 (\u03bb (: _b6 set) (\u03bb (: _b7 (In _b6 _b0)) (andEL (\u2200 (: _b8 set) (-> (In _b8 _b0) (In (_b2 _b8) _b1))) (\u2200 (: _b8 set) (-> (In _b8 _b0) (\u2200 (: _b10 set) (-> (In _b10 _b0) (-> (eq set (_b2 _b8) (_b2 _b10)) (eq set _b8 _b10)))))) (andEL (meg_and (\u2200 (: _b8 set) (-> (In _b8 _b0) (In (_b2 _b8) _b1))) (\u2200 (: _b8 set) (-> (In _b8 _b0) (\u2200 (: _b10 set) (-> (In _b10 _b0) (-> (eq set (_b2 _b8) (_b2 _b10)) (eq set _b8 _b10))))))) (\u2200 (: _b8 set) (-> (In _b8 _b1) (ex set (\u03bb (: _b10 set) (meg_and (In _b10 _b0) (eq set (_b2 _b10) _b8)))))) _b3) _b6 _b7))) (\u03bb (: _b6 set) (\u03bb (: _b7 (In _b6 _b0)) (\u03bb (: _b8 set) (\u03bb (: _b9 (In _b8 _b0)) (\u03bb (: _b10 (eq set (_b2 _b6) (_b2 _b8))) (andER (\u2200 (: _b11 set) (-> (In _b11 _b0) (In (_b2 _b11) _b1))) (\u2200 (: _b11 set) (-> (In _b11 _b0) (\u2200 (: _b13 set) (-> (In _b13 _b0) (-> (eq set (_b2 _b11) (_b2 _b13)) (eq set _b11 _b13)))))) (andEL (meg_and (\u2200 (: _b11 set) (-> (In _b11 _b0) (In (_b2 _b11) _b1))) (\u2200 (: _b11 set) (-> (In _b11 _b0) (\u2200 (: _b13 set) (-> (In _b13 _b0) (-> (eq set (_b2 _b11) (_b2 _b13)) (eq set _b11 _b13))))))) (\u2200 (: _b11 set) (-> (In _b11 _b1) (ex set (\u03bb (: _b13 set) (meg_and (In _b13 _b0) (eq set (_b2 _b13) _b11)))))) _b3) _b6 _b7 _b8 _b9 _b10)))))) (\u03bb (: _b6 set) (\u03bb (: _b7 (In _b6 _b1)) (andER (meg_and (\u2200 (: _b8 set) (-> (In _b8 _b0) (In (_b2 _b8) _b1))) (\u2200 (: _b8 set) (-> (In _b8 _b0) (\u2200 (: _b10 set) (-> (In _b10 _b0) (-> (eq set (_b2 _b8) (_b2 _b10)) (eq set _b8 _b10))))))) (\u2200 (: _b8 set) (-> (In _b8 _b1) (ex set (\u03bb (: _b10 set) (meg_and (In _b10 _b0) (eq set (_b2 _b10) _b8)))))) _b3 _b6 _b7))))))))))"}
+{"name": "bij_inj", "index": 198, "proved": true, "secs": 9.33, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (-> set set)) (\u03bb (: _b3 (bij _b0 _b1 _b2)) (andEL (meg_and (\u2200 (: _b4 set) (-> (In _b4 _b0) (In (_b2 _b4) _b1))) (\u2200 (: _b4 set) (-> (In _b4 _b0) (\u2200 (: _b6 set) (-> (In _b6 _b0) (-> (eq set (_b2 _b4) (_b2 _b6)) (eq set _b4 _b6))))))) (\u2200 (: _b4 set) (-> (In _b4 _b1) (ex set (\u03bb (: _b6 set) (meg_and (In _b6 _b0) (eq set (_b2 _b6) _b4)))))) _b3)))))"}
+{"name": "bij_id", "index": 199, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "bij_comp", "index": 200, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "bij_surj", "index": 201, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "surj_rinv", "index": 203, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "inj_linv", "index": 204, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "bij_inv", "index": 205, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "atleastp_tra", "index": 207, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Subq_atleastp", "index": 208, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "equip_atleastp", "index": 210, "proved": true, "secs": 11.94, "depth": 2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (equip _b0 _b1)) (_b2 (atleastp _b0 _b1) (\u03bb (: _b3 (-> set set)) (\u03bb (: _b4 ((\u03bb (: _b4 (-> set set)) (bij _b0 _b1 _b4)) _b3)) (\u03bb (: _b5 Prop) (\u03bb (: _b6 (\u2200 (: _b6 (-> set set)) (-> ((\u03bb (: _b7 (-> set set)) (inj _b0 _b1 _b7)) _b6) _b5))) (_b6 _b3 (andEL (meg_and (\u2200 (: _b7 set) (-> (In _b7 _b0) (In (_b3 _b7) _b1))) (\u2200 (: _b7 set) (-> (In _b7 _b0) (\u2200 (: _b9 set) (-> (In _b9 _b0) (-> (eq set (_b3 _b7) (_b3 _b9)) (eq set _b7 _b9))))))) (\u2200 (: _b7 set) (-> (In _b7 _b1) (ex set (\u03bb (: _b9 set) (meg_and (In _b9 _b0) (eq set (_b3 _b9) _b7)))))) _b4))))))))))"}
+{"name": "equip_ref", "index": 211, "proved": true, "secs": 8.45, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 Prop) (\u03bb (: _b2 (\u2200 (: _b2 (-> set set)) (-> ((\u03bb (: _b3 (-> set set)) (bij _b0 _b0 _b3)) _b2) _b1))) (_b2 (\u03bb (: _b3 set) _b3) (bij_id _b0)))))"}
+{"name": "equip_sym", "index": 212, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "equip_tra", "index": 213, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "equip_0_Empty", "index": 214, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "equip_adjoin_ordsucc", "index": 215, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "equip_ordsucc_remove1", "index": 216, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "KnasterTarski_set", "index": 217, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "image_In_Power", "index": 218, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "image_monotone", "index": 219, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "setminus_antimonotone", "index": 220, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "SchroederBernstein", "index": 221, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "atleastp_antisym_equip", "index": 222, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "PigeonHole_nat", "index": 223, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Pigeonhole_not_atleastp_ordsucc", "index": 224, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Union_ordsucc_eq", "index": 225, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "cases_1", "index": 226, "proved": false, "secs": 10.52, "stop": "depth 4"}
+{"name": "cases_2", "index": 227, "proved": false, "secs": 7.93, "stop": "depth 4"}
+{"name": "neq_0_1", "index": 228, "proved": true, "secs": 7.97, "depth": 1, "proof": "(neq_i_sym (ordsucc meg_Empty) meg_Empty (neq_ordsucc_0 meg_Empty))"}
+{"name": "neq_1_0", "index": 229, "proved": true, "secs": 7.81, "depth": 1, "proof": "(neq_i_sym meg_Empty (ordsucc meg_Empty) (neq_0_ordsucc meg_Empty))"}
+{"name": "neq_0_2", "index": 230, "proved": true, "secs": 7.82, "depth": 1, "proof": "(neq_i_sym (ordsucc (ordsucc meg_Empty)) meg_Empty (neq_ordsucc_0 (ordsucc meg_Empty)))"}
+{"name": "neq_2_0", "index": 231, "proved": true, "secs": 7.45, "depth": 1, "proof": "(neq_i_sym meg_Empty (ordsucc (ordsucc meg_Empty)) (neq_0_ordsucc (ordsucc meg_Empty)))"}
+{"name": "ordinal_TransSet", "index": 233, "proved": true, "secs": 7.79, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (ordinal _b0)) (andEL (TransSet _b0) (\u2200 (: _b2 set) (-> (In _b2 _b0) (TransSet _b2))) _b1)))"}
+{"name": "ordinal_Empty", "index": 234, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_Hered", "index": 235, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "TransSet_ordsucc", "index": 236, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ordinal_ordsucc", "index": 237, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "nat_p_ordinal", "index": 238, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_1", "index": 239, "proved": true, "secs": 7.07, "depth": 1, "proof": "(ordinal_ordsucc meg_Empty ordinal_Empty)"}
+{"name": "ordinal_2", "index": 240, "proved": true, "secs": 8.09, "depth": 1, "proof": "(ordinal_ordsucc (ordsucc meg_Empty) ordinal_1)"}
+{"name": "TransSet_ordsucc_In_Subq", "index": 241, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ordinal_ordsucc_In_Subq", "index": 242, "proved": true, "secs": 9.62, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (ordinal _b0)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (TransSet_ordsucc_In_Subq _b0 (andEL (TransSet _b0) (\u2200 (: _b4 set) (-> (In _b4 _b0) (TransSet _b4))) _b1) _b2 _b3)))))"}
+{"name": "ordinal_trichotomy_or", "index": 243, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "ordinal_trichotomy_or_impred", "index": 244, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_In_Or_Subq", "index": 245, "proved": false, "secs": 20.02, "stop": "timeout"}
+{"name": "ordinal_linear", "index": 246, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_ordsucc_In_eq", "index": 247, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_lim_or_succ", "index": 248, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_ordsucc_In", "index": 249, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_famunion", "index": 250, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "ordinal_binintersect", "index": 251, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_binunion", "index": 252, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ordinal_ind", "index": 253, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "least_ordinal_ex", "index": 254, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "equip_Sing_1", "index": 255, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "TransSet_In_ordsucc_Subq", "index": 256, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "exandE_i", "index": 257, "proved": true, "secs": 8.2, "depth": 2, "proof": "(\u03bb (: _b0 (-> set Prop)) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 (ex set (\u03bb (: _b2 set) (meg_and (_b0 _b2) (_b1 _b2))))) (\u03bb (: _b3 Prop) (\u03bb (: _b4 (\u2200 (: _b4 set) (-> (_b0 _b4) (-> (_b1 _b4) _b3)))) (_b2 _b3 (\u03bb (: _b5 set) (\u03bb (: _b6 ((\u03bb (: _b6 set) (meg_and (_b0 _b6) (_b1 _b6))) _b5)) (_b4 _b5 (andEL (_b0 _b5) (_b1 _b5) _b6) (andER (_b0 _b5) (_b1 _b5) _b6))))))))))"}
+{"name": "exandE_ii", "index": 258, "proved": true, "secs": 8.04, "depth": 2, "proof": "(\u03bb (: _b0 (-> (-> set set) Prop)) (\u03bb (: _b1 (-> (-> set set) Prop)) (\u03bb (: _b2 (ex (-> set set) (\u03bb (: _b2 (-> set set)) (meg_and (_b0 _b2) (_b1 _b2))))) (\u03bb (: _b3 Prop) (\u03bb (: _b4 (\u2200 (: _b4 (-> set set)) (-> (_b0 _b4) (-> (_b1 _b4) _b3)))) (_b2 _b3 (\u03bb (: _b5 (-> set set)) (\u03bb (: _b6 ((\u03bb (: _b6 (-> set set)) (meg_and (_b0 _b6) (_b1 _b6))) _b5)) (_b4 _b5 (andEL (_b0 _b5) (_b1 _b5) _b6) (andER (_b0 _b5) (_b1 _b5) _b6))))))))))"}
+{"name": "exandE_iii", "index": 259, "proved": true, "secs": 8.49, "depth": 2, "proof": "(\u03bb (: _b0 (-> (-> set (-> set set)) Prop)) (\u03bb (: _b1 (-> (-> set (-> set set)) Prop)) (\u03bb (: _b2 (ex (-> set (-> set set)) (\u03bb (: _b2 (-> set (-> set set))) (meg_and (_b0 _b2) (_b1 _b2))))) (\u03bb (: _b3 Prop) (\u03bb (: _b4 (\u2200 (: _b4 (-> set (-> set set))) (-> (_b0 _b4) (-> (_b1 _b4) _b3)))) (_b2 _b3 (\u03bb (: _b5 (-> set (-> set set))) (\u03bb (: _b6 ((\u03bb (: _b6 (-> set (-> set set))) (meg_and (_b0 _b6) (_b1 _b6))) _b5)) (_b4 _b5 (andEL (_b0 _b5) (_b1 _b5) _b6) (andER (_b0 _b5) (_b1 _b5) _b6))))))))))"}
+{"name": "exandE_iiii", "index": 260, "proved": true, "secs": 7.5, "depth": 2, "proof": "(\u03bb (: _b0 (-> (-> set (-> set (-> set set))) Prop)) (\u03bb (: _b1 (-> (-> set (-> set (-> set set))) Prop)) (\u03bb (: _b2 (ex (-> set (-> set (-> set set))) (\u03bb (: _b2 (-> set (-> set (-> set set)))) (meg_and (_b0 _b2) (_b1 _b2))))) (\u03bb (: _b3 Prop) (\u03bb (: _b4 (\u2200 (: _b4 (-> set (-> set (-> set set)))) (-> (_b0 _b4) (-> (_b1 _b4) _b3)))) (_b2 _b3 (\u03bb (: _b5 (-> set (-> set (-> set set)))) (\u03bb (: _b6 ((\u03bb (: _b6 (-> set (-> set (-> set set)))) (meg_and (_b0 _b6) (_b1 _b6))) _b5)) (_b4 _b5 (andEL (_b0 _b5) (_b1 _b5) _b6) (andER (_b0 _b5) (_b1 _b5) _b6))))))))))"}
+{"name": "Descr_ii_prop", "index": 262, "proved": false, "secs": 7.53, "stop": "depth 4"}
+{"name": "Descr_iii_prop", "index": 264, "proved": false, "secs": 7.96, "stop": "depth 4"}
+{"name": "Descr_Vo1_prop", "index": 266, "proved": false, "secs": 8.1, "stop": "depth 4"}
+{"name": "If_ii_1", "index": 268, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "If_ii_0", "index": 269, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "If_iii_1", "index": 271, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "If_iii_0", "index": 272, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "In_rec_i_G_c", "index": 275, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "In_rec_i_G_inv", "index": 276, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_i_G_f", "index": 277, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_i_G_In_rec_i", "index": 278, "proved": false, "secs": 8.82, "stop": "depth 4"}
+{"name": "In_rec_i_G_In_rec_i_d", "index": 279, "proved": false, "secs": 8.21, "stop": "depth 4"}
+{"name": "In_rec_i_eq", "index": 280, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_G_ii_c", "index": 283, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_G_ii_inv", "index": 284, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_G_ii_f", "index": 285, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_G_ii_In_rec_ii", "index": 286, "proved": false, "secs": 7.95, "stop": "depth 4"}
+{"name": "In_rec_G_ii_In_rec_ii_d", "index": 287, "proved": false, "secs": 11.28, "stop": "depth 4"}
+{"name": "In_rec_ii_eq", "index": 288, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_G_iii_c", "index": 291, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_G_iii_inv", "index": 292, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "In_rec_G_iii_f", "index": 293, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "In_rec_G_iii_In_rec_iii", "index": 294, "proved": false, "secs": 8.35, "stop": "depth 4"}
+{"name": "In_rec_G_iii_In_rec_iii_d", "index": 295, "proved": false, "secs": 9.66, "stop": "depth 4"}
+{"name": "In_rec_iii_eq", "index": 296, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "nat_primrec_r", "index": 298, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "nat_primrec_0", "index": 299, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "nat_primrec_S", "index": 300, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "add_nat_0R", "index": 302, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "add_nat_SR", "index": 303, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "add_nat_p", "index": 304, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_1_1_2", "index": 305, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "add_nat_asso", "index": 306, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_0L", "index": 307, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "add_nat_SL", "index": 308, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_com", "index": 309, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_In_R", "index": 310, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_In_L", "index": 311, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_Subq_R", "index": 312, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_Subq_L", "index": 313, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "add_nat_Subq_R'", "index": 314, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "nat_Subq_add_ex", "index": 315, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "add_nat_cancel_R", "index": 316, "proved": false, "secs": 20.07, "stop": "timeout"}
+{"name": "mul_nat_0R", "index": 318, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "mul_nat_SR", "index": 319, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_1R", "index": 320, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_p", "index": 321, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_0L", "index": 322, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_SL", "index": 323, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "mul_nat_com", "index": 324, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_add_nat_distrL", "index": 325, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_asso", "index": 326, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_Subq_R", "index": 327, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "mul_nat_Subq_L", "index": 328, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "mul_nat_0_or_Subq", "index": 329, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_0_inv", "index": 330, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "mul_nat_0m_1n_In", "index": 331, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "nat_le1_cases", "index": 332, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Pi_nat_0", "index": 334, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Pi_nat_S", "index": 335, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Pi_nat_p", "index": 336, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Pi_nat_0_inv", "index": 337, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "exp_nat_0", "index": 339, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "exp_nat_S", "index": 340, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "exp_nat_p", "index": 341, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "exp_nat_1", "index": 342, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Subq_Sing0_1", "index": 343, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Subq_1_Sing0", "index": 344, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "eq_1_Sing0", "index": 345, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Power_0_Sing_0", "index": 346, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "equip_finite_Power", "index": 347, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ZF_closed_E", "index": 348, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "ZF_Union_closed", "index": 349, "proved": true, "secs": 19.83, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (ZF_closed _b0)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (andEL (Union_closed _b0) (Power_closed _b0) (andEL (meg_and (Union_closed _b0) (Power_closed _b0)) (Repl_closed _b0) _b1) _b2 _b3)))))"}
+{"name": "ZF_Power_closed", "index": 350, "proved": true, "secs": 13.61, "depth": 1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (ZF_closed _b0)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (andER (Union_closed _b0) (Power_closed _b0) (andEL (meg_and (Union_closed _b0) (Power_closed _b0)) (Repl_closed _b0) _b1) _b2 _b3)))))"}
+{"name": "ZF_Repl_closed", "index": 351, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ZF_UPair_closed", "index": 352, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "ZF_Sing_closed", "index": 353, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "ZF_binunion_closed", "index": 354, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "ZF_ordsucc_closed", "index": 355, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "nat_p_UnivOf_Empty", "index": 356, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "omega_nat_p", "index": 358, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "nat_p_omega", "index": 359, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "omega_ordsucc", "index": 360, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "form100_22_v2", "index": 361, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "form100_22_v3", "index": 362, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "form100_22_v1", "index": 363, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "omega_TransSet", "index": 364, "proved": false, "secs": 20.03, "stop": "timeout"}
+{"name": "omega_ordinal", "index": 365, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "ordsucc_omega_ordinal", "index": 366, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "nat_finite", "index": 368, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "finite_ind", "index": 369, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "finite_Empty", "index": 370, "proved": true, "secs": 9.97, "depth": 1, "proof": "(nat_finite meg_Empty nat_0)"}
+{"name": "Sing_finite", "index": 371, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "adjoin_finite", "index": 372, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "binunion_finite", "index": 373, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "famunion_nat_finite", "index": 374, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Subq_finite", "index": 375, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "divides_nat_ref", "index": 378, "proved": false, "secs": 20.1, "stop": "timeout"}
+{"name": "divides_nat_tra", "index": 379, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "divides_nat_mulR", "index": 381, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "divides_nat_mulL", "index": 382, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Pi_nat_divides", "index": 383, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "prime_nat_or_composite_nat", "index": 385, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "prime_nat_divisor_ex", "index": 386, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "nat_1In_not_divides_ordsucc", "index": 387, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "form100_11_infinite_primes", "index": 389, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "atleastp_omega_infinite", "index": 390, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "infinite_remove1", "index": 391, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "infinite_Finite_Subq_ex", "index": 392, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "infiniteRamsey_lem", "index": 393, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "infiniteRamsey", "index": 394, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Inj1_eq", "index": 396, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Inj1I1", "index": 397, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Inj1I2", "index": 398, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Inj1E", "index": 399, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Inj1NE1", "index": 400, "proved": false, "secs": 20.07, "stop": "timeout"}
+{"name": "Inj1NE2", "index": 401, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Inj0I", "index": 403, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Inj0E", "index": 404, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Unj_eq", "index": 406, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Unj_Inj1_eq", "index": 407, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Inj1_inj", "index": 408, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Unj_Inj0_eq", "index": 409, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Inj0_inj", "index": 410, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Inj0_0", "index": 411, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Inj0_Inj1_neq", "index": 412, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Inj0_setsum", "index": 414, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "Inj1_setsum", "index": 415, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "setsum_Inj_inv", "index": 416, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Inj0_setsum_0L", "index": 417, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Inj1_setsum_1L", "index": 418, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Inj0_pair_0_eq", "index": 421, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Inj1_pair_1_eq", "index": 422, "proved": false, "secs": 20.08, "stop": "timeout"}
+{"name": "pairI0", "index": 423, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "pairI1", "index": 424, "proved": false, "secs": 20.07, "stop": "timeout"}
+{"name": "pairE", "index": 425, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "pairE0", "index": 426, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "pairE1", "index": 427, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "proj0I", "index": 428, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "proj0E", "index": 429, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "proj1I", "index": 430, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "proj1E", "index": 431, "proved": false, "secs": 20.07, "stop": "timeout"}
+{"name": "proj0_pair_eq", "index": 432, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "proj1_pair_eq", "index": 433, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Sigma_eta_proj0_proj1", "index": 435, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "proj0_Sigma", "index": 436, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "proj1_Sigma", "index": 437, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "pair_Sigma", "index": 438, "proved": false, "secs": 20.07, "stop": "timeout"}
+{"name": "pair_Sigma_E1", "index": 439, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "Sigma_E", "index": 440, "proved": false, "secs": 20.1, "stop": "timeout"}
+{"name": "lamI", "index": 443, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "lamE", "index": 444, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "apI", "index": 445, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "apE", "index": 446, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "beta", "index": 447, "proved": false, "secs": 20.07, "stop": "timeout"}
+{"name": "proj0_ap_0", "index": 448, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "proj1_ap_1", "index": 449, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "pair_ap_0", "index": 450, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "pair_ap_1", "index": 451, "proved": false, "secs": 20.05, "stop": "timeout"}
+{"name": "ap0_Sigma", "index": 452, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ap1_Sigma", "index": 453, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "pair_p_I", "index": 455, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "Subq_2_UPair01", "index": 456, "proved": false, "secs": 20.06, "stop": "timeout"}
+{"name": "tuple_pair", "index": 457, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "PiI", "index": 459, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "lam_Pi", "index": 460, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "ap_Pi", "index": 461, "proved": false, "secs": 20.04, "stop": "timeout"}
+{"name": "pair_tuple_fun", "index": 463, "proved": false, "secs": 20.02, "stop": "timeout"}
+{"name": "tuple_2_0_eq", "index": 464, "proved": false, "secs": 14.91, "stop": "exit -15"}
+{"name": "tuple_2_1_eq", "index": 465, "proved": false, "secs": 13.28, "stop": "exit -15"}
+{"name": "ReplEq_setprod_ext", "index": 466, "proved": false, "secs": 9.63, "stop": "exit -15"}
+{"name": "lamI2", "index": 467, "proved": false, "secs": 5.72, "stop": "exit -15"}

@@ -1,0 +1,4 @@
+__pycache__/
+_run_*.metta
+results/try*.jsonl
+results/compare_*.jsonl

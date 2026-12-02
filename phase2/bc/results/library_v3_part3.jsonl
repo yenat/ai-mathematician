@@ -1,0 +1,100 @@
+{"name": "Subq_finite", "index": 375, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 91.7}
+{"name": "divides_nat_ref", "index": 378, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "divides_nat_tra", "index": 379, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "divides_nat_mulR", "index": 381, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 91.7}
+{"name": "divides_nat_mulL", "index": 382, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Pi_nat_divides", "index": 383, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "prime_nat_or_composite_nat", "index": 385, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "prime_nat_divisor_ex", "index": 386, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 91.7}
+{"name": "nat_1In_not_divides_ordsucc", "index": 387, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "form100_11_infinite_primes", "index": 389, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "atleastp_omega_infinite", "index": 390, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "infinite_remove1", "index": 391, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "infinite_Finite_Subq_ex", "index": 392, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 91.7}
+{"name": "infiniteRamsey_lem", "index": 393, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "infiniteRamsey", "index": 394, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj1_eq", "index": 396, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj1I1", "index": 397, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj1I2", "index": 398, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj1E", "index": 399, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj1NE1", "index": 400, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj1NE2", "index": 401, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj0I", "index": 403, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj0E", "index": 404, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Unj_eq", "index": 406, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Unj_Inj1_eq", "index": 407, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 91.7}
+{"name": "Inj1_inj", "index": 408, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Unj_Inj0_eq", "index": 409, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj0_inj", "index": 410, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj0_0", "index": 411, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj0_Inj1_neq", "index": 412, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj0_setsum", "index": 414, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj1_setsum", "index": 415, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "setsum_Inj_inv", "index": 416, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj0_setsum_0L", "index": 417, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj1_setsum_1L", "index": 418, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj0_pair_0_eq", "index": 421, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Inj1_pair_1_eq", "index": 422, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 88.8}
+{"name": "pairI0", "index": 423, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "pairI1", "index": 424, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "pairE", "index": 425, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 88.8}
+{"name": "pairE0", "index": 426, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "pairE1", "index": 427, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "proj0I", "index": 428, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "proj0E", "index": 429, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "proj1I", "index": 430, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "proj1E", "index": 431, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 88.8}
+{"name": "proj0_pair_eq", "index": 432, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "proj1_pair_eq", "index": 433, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "Sigma_eta_proj0_proj1", "index": 435, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 88.8}
+{"name": "proj0_Sigma", "index": 436, "status": "proved", "depth": 1, "goals": 8, "chunk_secs": 88.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set set)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (Sigma _b0 (\u03bb (: _b3 set) (_b1 _b3))))) (andER (eq set (setsum (proj0 _b2) (proj1 _b2)) _b2) (In (proj0 _b2) _b0) (andEL (meg_and (eq set (setsum (proj0 _b2) (proj1 _b2)) _b2) (In (proj0 _b2) _b0)) (In (proj1 _b2) (_b1 (proj0 _b2))) (Sigma_eta_proj0_proj1 _b0 _b1 _b2 _b3)))))))"}
+{"name": "proj1_Sigma", "index": 437, "status": "proved", "depth": 1, "goals": 8, "chunk_secs": 98.1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set set)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (Sigma _b0 (\u03bb (: _b3 set) (_b1 _b3))))) (andER (meg_and (eq set (setsum (proj0 _b2) (proj1 _b2)) _b2) (In (proj0 _b2) _b0)) (In (proj1 _b2) (_b1 (proj0 _b2))) (Sigma_eta_proj0_proj1 _b0 _b1 _b2 _b3))))))"}
+{"name": "pair_Sigma", "index": 438, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "pair_Sigma_E1", "index": 439, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "Sigma_E", "index": 440, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 98.1}
+{"name": "lamI", "index": 443, "status": "proved", "depth": 1, "goals": 3, "chunk_secs": 98.1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set set)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (\u03bb (: _b4 set) (\u03bb (: _b5 (In _b4 (_b1 _b2))) (pair_Sigma _b0 _b1 _b2 _b3 _b4 _b5)))))))"}
+{"name": "lamE", "index": 444, "status": "proved", "depth": 1, "goals": 2, "chunk_secs": 98.1, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set set)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 (Sigma _b0 (\u03bb (: _b3 set) (_b1 _b3))))) (Sigma_E _b0 _b1 _b2 _b3)))))"}
+{"name": "apI", "index": 445, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "apE", "index": 446, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "beta", "index": 447, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "proj0_ap_0", "index": 448, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "proj1_ap_1", "index": 449, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "pair_ap_0", "index": 450, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "pair_ap_1", "index": 451, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "ap0_Sigma", "index": 452, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "ap1_Sigma", "index": 453, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "pair_p_I", "index": 455, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "Subq_2_UPair01", "index": 456, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "tuple_pair", "index": 457, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "PiI", "index": 459, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "lam_Pi", "index": 460, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "ap_Pi", "index": 461, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 98.1}
+{"name": "pair_tuple_fun", "index": 463, "status": "fuel", "depth": 4, "goals": 1000, "chunk_secs": 98.1}
+{"name": "tuple_2_0_eq", "index": 464, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "tuple_2_1_eq", "index": 465, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "ReplEq_setprod_ext", "index": 466, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 98.1}
+{"name": "lamI2", "index": 467, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 53.8}
+{"name": "tuple_2_Sigma", "index": 468, "status": "proved", "depth": 1, "goals": 3, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set set)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (\u03bb (: _b4 set) (\u03bb (: _b5 (In _b4 (_b1 _b2))) (lamI2 _b0 _b1 _b2 _b3 _b4 _b5)))))))"}
+{"name": "tuple_2_setprod", "index": 469, "status": "fuel", "depth": 1, "goals": 1000, "chunk_secs": 53.8}
+{"name": "DescrR_i_io_12", "index": 472, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoEq_ref_", "index": 474, "status": "proved", "depth": 1, "goals": 2, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 set) (\u03bb (: _b3 (In _b2 _b0)) (iff_refl (_b1 _b2))))))"}
+{"name": "PNoEq_sym_", "index": 475, "status": "proved", "depth": 2, "goals": 40, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (PNoEq_ _b0 _b1 _b2)) (\u03bb (: _b4 set) (\u03bb (: _b5 (In _b4 _b0)) (iff_sym (_b1 _b4) (_b2 _b4) (_b3 _b4 _b5))))))))"}
+{"name": "PNoEq_tra_", "index": 476, "status": "proved", "depth": 2, "goals": 180, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (-> set Prop)) (\u03bb (: _b4 (PNoEq_ _b0 _b1 _b2)) (\u03bb (: _b5 (PNoEq_ _b0 _b2 _b3)) (\u03bb (: _b6 set) (\u03bb (: _b7 (In _b6 _b0)) (iff_trans (_b1 _b6) (_b2 _b6) (_b3 _b6) (_b4 _b6 _b7) (_b5 _b6 _b7))))))))))"}
+{"name": "PNoEq_antimon_", "index": 477, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLt_E_", "index": 479, "status": "proved", "depth": 2, "goals": 259, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (PNoLt_ _b0 _b1 _b2)) (\u03bb (: _b4 Prop) (\u03bb (: _b5 (\u2200 (: _b5 set) (-> (In _b5 _b0) (-> (PNoEq_ _b5 _b1 _b2) (-> (meg_not (_b1 _b5)) (-> (_b2 _b5) _b4)))))) (_b3 _b4 (\u03bb (: _b6 set) (\u03bb (: _b7 ((\u03bb (: _b7 set) (meg_and (In _b7 _b0) (meg_and (meg_and (PNoEq_ _b7 _b1 _b2) (meg_not (_b1 _b7))) (_b2 _b7)))) _b6)) (_b5 _b6 (andEL (In _b6 _b0) (meg_and (meg_and (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6))) (_b2 _b6)) _b7) (andEL (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6)) (andEL (meg_and (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6))) (_b2 _b6) (andER (In _b6 _b0) (meg_and (meg_and (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6))) (_b2 _b6)) _b7))) (andER (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6)) (andEL (meg_and (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6))) (_b2 _b6) (andER (In _b6 _b0) (meg_and (meg_and (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6))) (_b2 _b6)) _b7))) (andER (meg_and (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6))) (_b2 _b6) (andER (In _b6 _b0) (meg_and (meg_and (PNoEq_ _b6 _b1 _b2) (meg_not (_b1 _b6))) (_b2 _b6)) _b7))))))))))))"}
+{"name": "PNoLt_irref_", "index": 480, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLt_mon_", "index": 481, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLt_trichotomy_or_", "index": 482, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLtI1", "index": 484, "status": "proved", "depth": 1, "goals": 8, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (-> set Prop)) (\u03bb (: _b4 (PNoLt_ (binintersect _b0 _b1) _b2 _b3)) (or3I1 (PNoLt_ (binintersect _b0 _b1) _b2 _b3) (meg_and (meg_and (In _b0 _b1) (PNoEq_ _b0 _b2 _b3)) (_b3 _b0)) (meg_and (meg_and (In _b1 _b0) (PNoEq_ _b1 _b2 _b3)) (meg_not (_b2 _b1))) _b4))))))"}
+{"name": "PNoLtI2", "index": 485, "status": "proved", "depth": 2, "goals": 121, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (-> set Prop)) (\u03bb (: _b4 (In _b0 _b1)) (\u03bb (: _b5 (PNoEq_ _b0 _b2 _b3)) (\u03bb (: _b6 (_b3 _b0)) (or3I2 (PNoLt_ (binintersect _b0 _b1) _b2 _b3) (meg_and (meg_and (In _b0 _b1) (PNoEq_ _b0 _b2 _b3)) (_b3 _b0)) (meg_and (meg_and (In _b1 _b0) (PNoEq_ _b1 _b2 _b3)) (meg_not (_b2 _b1))) (and3I (In _b0 _b1) (PNoEq_ _b0 _b2 _b3) (_b3 _b0) _b4 _b5 _b6)))))))))"}
+{"name": "PNoLtI3", "index": 486, "status": "proved", "depth": 2, "goals": 685, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (-> set Prop)) (\u03bb (: _b4 (In _b1 _b0)) (\u03bb (: _b5 (PNoEq_ _b1 _b2 _b3)) (\u03bb (: _b6 (meg_not (_b2 _b1))) (or3I3 (PNoLt_ (binintersect _b0 _b1) _b2 _b3) (meg_and (meg_and (In _b0 _b1) (PNoEq_ _b0 _b2 _b3)) (_b3 _b0)) (meg_and (meg_and (In _b1 _b0) (PNoEq_ _b1 _b2 _b3)) (meg_not (_b2 _b1))) (and3I (In _b1 _b0) (PNoEq_ _b1 _b2 _b3) (meg_not (_b2 _b1)) _b4 _b5 _b6)))))))))"}
+{"name": "PNoLtE", "index": 487, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLt_irref", "index": 488, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLt_trichotomy_or", "index": 489, "status": "fuel", "depth": 3, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLtEq_tra", "index": 490, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoEqLt_tra", "index": 491, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLt_tra", "index": 492, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 53.8}
+{"name": "PNoLeI1", "index": 494, "status": "proved", "depth": 1, "goals": 8, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (-> set Prop)) (\u03bb (: _b4 (PNoLt _b0 _b2 _b1 _b3)) (orIL (PNoLt _b0 _b2 _b1 _b3) (meg_and (eq set _b0 _b1) (PNoEq_ _b0 _b2 _b3)) _b4))))))"}
+{"name": "PNoLeI2", "index": 495, "status": "proved", "depth": 2, "goals": 588, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (\u03bb (: _b2 (-> set Prop)) (\u03bb (: _b3 (PNoEq_ _b0 _b1 _b2)) (orIR (PNoLt _b0 _b1 _b0 _b2) (meg_and (eq set _b0 _b0) (PNoEq_ _b0 _b1 _b2)) (andI (eq set _b0 _b0) (PNoEq_ _b0 _b1 _b2) (\u03bb (: _b4 (-> set (-> set Prop))) (\u03bb (: _b5 (_b4 _b0 _b0)) _b5)) _b3))))))"}
+{"name": "PNoLe_ref", "index": 496, "status": "proved", "depth": 1, "goals": 8, "chunk_secs": 53.8, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 (-> set Prop)) (PNoLeI2 _b0 _b1 _b1 (PNoEq_ref_ _b0 _b1))))"}
+{"name": "PNoLe_antisym", "index": 497, "status": "fuel", "depth": 2, "goals": 1000, "chunk_secs": 53.8}

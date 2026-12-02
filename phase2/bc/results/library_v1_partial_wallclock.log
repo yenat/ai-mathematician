@@ -1,0 +1,375 @@
+37 andI PROVED d=1 6.5s
+38 orIL PROVED d=1 6.1s
+39 orIR PROVED d=1 6.2s
+40 iffI PROVED d=2 7.2s
+41 pred_ext PROVED d=2 6.2s
+43 EmptyE PROVED d=2 6.4s
+44 PowerI PROVED d=2 6.5s
+45 Subq_Empty timeout 20.0s
+46 Empty_In_Power PROVED d=1 6.7s
+47 xm timeout 20.0s
+48 FalseE PROVED d=1 6.2s
+49 andEL PROVED d=1 6.2s
+50 andER PROVED d=1 6.7s
+51 and3I PROVED d=2 7.0s
+52 and3E PROVED d=1 6.2s
+53 or3I1 PROVED d=2 6.3s
+54 or3I2 PROVED d=2 6.5s
+55 or3I3 PROVED d=1 6.8s
+56 or3E PROVED d=3 7.0s
+57 and4I PROVED d=2 7.0s
+58 and5I PROVED d=2 6.7s
+59 and6I PROVED d=2 7.7s
+60 and7I PROVED d=2 8.9s
+61 not_or_and_demorgan timeout 20.0s
+62 not_ex_all_demorgan_i PROVED d=2 9.6s
+63 iffEL PROVED d=1 6.3s
+64 iffER PROVED d=1 6.5s
+65 iff_refl PROVED d=1 6.4s
+66 iff_sym PROVED d=2 7.9s
+67 iff_trans timeout 20.0s
+68 eq_i_tra PROVED d=1 6.4s
+69 neq_i_sym timeout 20.0s
+70 Eps_i_ex depth 4 6.4s
+71 prop_ext_2 PROVED d=3 8.9s
+72 Subq_ref PROVED d=1 6.3s
+73 Subq_tra PROVED d=2 6.5s
+74 Empty_Subq_eq PROVED d=1 6.7s
+75 Empty_eq PROVED d=2 7.3s
+76 UnionI timeout 20.0s
+77 UnionE PROVED d=1 5.7s
+78 UnionE_impred timeout 20.0s
+79 PowerE PROVED d=1 6.7s
+80 Self_In_Power PROVED d=1 7.2s
+81 dneg timeout 20.0s
+82 not_all_ex_demorgan_i timeout 20.0s
+83 eq_or_nand depth 4 11.9s
+85 exactly1of2_I1 PROVED d=2 7.0s
+86 exactly1of2_I2 timeout 20.0s
+87 exactly1of2_E PROVED d=2 8.8s
+88 exactly1of2_or PROVED d=2 7.8s
+89 ReplI timeout 20.0s
+90 ReplE PROVED d=1 7.2s
+91 ReplE_impred timeout 20.0s
+92 ReplE' depth 4 7.2s
+93 Repl_Empty timeout 20.0s
+94 ReplEq_ext_sub timeout 20.0s
+95 ReplEq_ext timeout 20.0s
+96 Repl_inv_eq timeout 20.0s
+97 Repl_invol_eq PROVED d=2 11.8s
+99 If_i_correct timeout 20.0s
+100 If_i_0 timeout 20.0s
+101 If_i_1 timeout 20.0s
+102 If_i_or timeout 20.0s
+104 UPairE timeout 20.0s
+105 UPairI1 timeout 20.0s
+106 UPairI2 timeout 20.0s
+108 SingI timeout 20.0s
+109 SingE timeout 20.0s
+111 binunionI1 timeout 20.0s
+112 binunionI2 timeout 20.0s
+113 binunionE timeout 20.0s
+114 binunionE' timeout 20.0s
+115 binunion_asso timeout 20.0s
+116 binunion_com_Subq timeout 20.0s
+117 binunion_com PROVED d=1 6.7s
+118 binunion_idl timeout 20.0s
+119 binunion_idr PROVED d=1 7.4s
+120 binunion_Subq_1 PROVED d=1 9.5s
+121 binunion_Subq_2 PROVED d=1 8.6s
+122 binunion_Subq_min timeout 20.0s
+123 Subq_binunion_eq timeout 20.0s
+126 famunionI timeout 20.0s
+127 famunionE timeout 20.0s
+128 famunionE_impred timeout 20.0s
+129 famunion_Empty timeout 20.0s
+130 famunion_Subq timeout 20.0s
+131 famunion_ext timeout 20.0s
+133 SepI timeout 20.0s
+134 SepE timeout 20.0s
+135 SepE1 PROVED d=1 9.7s
+136 SepE2 depth 4 7.4s
+137 Sep_Empty PROVED d=2 10.7s
+138 Sep_Subq PROVED d=1 9.7s
+139 Sep_In_Power PROVED d=1 7.3s
+141 ReplSepI timeout 20.0s
+142 ReplSepE timeout 20.0s
+143 ReplSepE_impred timeout 20.1s
+145 binintersectI timeout 20.0s
+146 binintersectE timeout 20.0s
+147 binintersectE1 PROVED d=1 10.5s
+148 binintersectE2 PROVED d=1 10.0s
+149 binintersect_Subq_1 PROVED d=1 10.9s
+150 binintersect_Subq_2 PROVED d=1 10.9s
+151 binintersect_Subq_eq_1 timeout 20.0s
+152 binintersect_Subq_max timeout 20.0s
+153 binintersect_com_Subq PROVED d=1 9.2s
+154 binintersect_com PROVED d=1 7.7s
+156 setminusI timeout 20.0s
+157 setminusE timeout 20.0s
+158 setminusE1 PROVED d=1 11.5s
+159 setminusE2 PROVED d=1 7.2s
+160 setminus_Subq PROVED d=1 12.7s
+161 setminus_In_Power PROVED d=1 8.3s
+162 binunion_remove1_eq timeout 20.0s
+163 In_irref timeout 20.0s
+164 In_no2cycle timeout 20.0s
+166 ordsuccI1 timeout 20.0s
+167 ordsuccI2 timeout 20.0s
+168 ordsuccE timeout 20.0s
+169 neq_0_ordsucc timeout 20.0s
+170 neq_ordsucc_0 PROVED d=1 6.9s
+171 ordsucc_inj timeout 20.0s
+172 In_0_1 PROVED d=1 7.0s
+173 In_0_2 PROVED d=1 9.0s
+174 In_1_2 PROVED d=1 7.8s
+176 nat_0 PROVED d=1 7.5s
+177 nat_ordsucc PROVED d=2 7.2s
+178 nat_1 PROVED d=1 7.4s
+179 nat_2 PROVED d=1 7.0s
+180 nat_0_in_ordsucc PROVED d=2 15.8s
+181 nat_ordsucc_in_ordsucc timeout 20.0s
+182 nat_ind depth 4 6.7s
+183 nat_complete_ind timeout 20.0s
+184 nat_inv_impred depth 4 7.4s
+185 nat_inv timeout 20.0s
+186 nat_p_trans depth 4 8.7s
+187 nat_trans timeout 20.0s
+188 nat_ordsucc_trans timeout 20.0s
+190 form100_63_surjCantor timeout 20.0s
+192 form100_63_injCantor timeout 20.1s
+193 injI PROVED d=2 19.9s
+194 inj_comp timeout 20.0s
+196 bijI timeout 20.0s
+197 bijE PROVED d=2 8.2s
+198 bij_inj PROVED d=1 9.3s
+199 bij_id timeout 20.1s
+200 bij_comp timeout 20.1s
+201 bij_surj timeout 20.0s
+203 surj_rinv timeout 20.1s
+204 inj_linv timeout 20.1s
+205 bij_inv timeout 20.1s
+207 atleastp_tra timeout 20.1s
+208 Subq_atleastp timeout 20.0s
+210 equip_atleastp PROVED d=2 11.9s
+211 equip_ref PROVED d=1 8.4s
+212 equip_sym timeout 20.0s
+213 equip_tra timeout 20.0s
+214 equip_0_Empty timeout 20.0s
+215 equip_adjoin_ordsucc timeout 20.0s
+216 equip_ordsucc_remove1 timeout 20.0s
+217 KnasterTarski_set timeout 20.0s
+218 image_In_Power timeout 20.1s
+219 image_monotone timeout 20.1s
+220 setminus_antimonotone timeout 20.1s
+221 SchroederBernstein timeout 20.0s
+222 atleastp_antisym_equip timeout 20.0s
+223 PigeonHole_nat timeout 20.1s
+224 Pigeonhole_not_atleastp_ordsucc timeout 20.1s
+225 Union_ordsucc_eq timeout 20.1s
+226 cases_1 depth 4 10.5s
+227 cases_2 depth 4 7.9s
+228 neq_0_1 PROVED d=1 8.0s
+229 neq_1_0 PROVED d=1 7.8s
+230 neq_0_2 PROVED d=1 7.8s
+231 neq_2_0 PROVED d=1 7.5s
+233 ordinal_TransSet PROVED d=1 7.8s
+234 ordinal_Empty timeout 20.0s
+235 ordinal_Hered timeout 20.0s
+236 TransSet_ordsucc timeout 20.0s
+237 ordinal_ordsucc timeout 20.0s
+238 nat_p_ordinal timeout 20.0s
+239 ordinal_1 PROVED d=1 7.1s
+240 ordinal_2 PROVED d=1 8.1s
+241 TransSet_ordsucc_In_Subq timeout 20.0s
+242 ordinal_ordsucc_In_Subq PROVED d=1 9.6s
+243 ordinal_trichotomy_or timeout 20.0s
+244 ordinal_trichotomy_or_impred timeout 20.0s
+245 ordinal_In_Or_Subq timeout 20.0s
+246 ordinal_linear timeout 20.0s
+247 ordinal_ordsucc_In_eq timeout 20.0s
+248 ordinal_lim_or_succ timeout 20.0s
+249 ordinal_ordsucc_In timeout 20.0s
+250 ordinal_famunion timeout 20.1s
+251 ordinal_binintersect timeout 20.0s
+252 ordinal_binunion timeout 20.0s
+253 ordinal_ind timeout 20.0s
+254 least_ordinal_ex timeout 20.1s
+255 equip_Sing_1 timeout 20.1s
+256 TransSet_In_ordsucc_Subq timeout 20.0s
+257 exandE_i PROVED d=2 8.2s
+258 exandE_ii PROVED d=2 8.0s
+259 exandE_iii PROVED d=2 8.5s
+260 exandE_iiii PROVED d=2 7.5s
+262 Descr_ii_prop depth 4 7.5s
+264 Descr_iii_prop depth 4 8.0s
+266 Descr_Vo1_prop depth 4 8.1s
+268 If_ii_1 timeout 20.0s
+269 If_ii_0 timeout 20.1s
+271 If_iii_1 timeout 20.1s
+272 If_iii_0 timeout 20.1s
+275 In_rec_i_G_c timeout 20.1s
+276 In_rec_i_G_inv timeout 20.0s
+277 In_rec_i_G_f timeout 20.0s
+278 In_rec_i_G_In_rec_i depth 4 8.8s
+279 In_rec_i_G_In_rec_i_d depth 4 8.2s
+280 In_rec_i_eq timeout 20.0s
+283 In_rec_G_ii_c timeout 20.0s
+284 In_rec_G_ii_inv timeout 20.0s
+285 In_rec_G_ii_f timeout 20.0s
+286 In_rec_G_ii_In_rec_ii depth 4 8.0s
+287 In_rec_G_ii_In_rec_ii_d depth 4 11.3s
+288 In_rec_ii_eq timeout 20.0s
+291 In_rec_G_iii_c timeout 20.0s
+292 In_rec_G_iii_inv timeout 20.1s
+293 In_rec_G_iii_f timeout 20.0s
+294 In_rec_G_iii_In_rec_iii depth 4 8.3s
+295 In_rec_G_iii_In_rec_iii_d depth 4 9.7s
+296 In_rec_iii_eq timeout 20.1s
+298 nat_primrec_r timeout 20.1s
+299 nat_primrec_0 timeout 20.1s
+300 nat_primrec_S timeout 20.0s
+302 add_nat_0R timeout 20.1s
+303 add_nat_SR timeout 20.0s
+304 add_nat_p timeout 20.1s
+305 add_nat_1_1_2 timeout 20.0s
+306 add_nat_asso timeout 20.1s
+307 add_nat_0L timeout 20.0s
+308 add_nat_SL timeout 20.1s
+309 add_nat_com timeout 20.1s
+310 add_nat_In_R timeout 20.1s
+311 add_nat_In_L timeout 20.1s
+312 add_nat_Subq_R timeout 20.1s
+313 add_nat_Subq_L timeout 20.1s
+314 add_nat_Subq_R' timeout 20.0s
+315 nat_Subq_add_ex timeout 20.1s
+316 add_nat_cancel_R timeout 20.1s
+318 mul_nat_0R timeout 20.0s
+319 mul_nat_SR timeout 20.1s
+320 mul_nat_1R timeout 20.1s
+321 mul_nat_p timeout 20.1s
+322 mul_nat_0L timeout 20.1s
+323 mul_nat_SL timeout 20.0s
+324 mul_nat_com timeout 20.1s
+325 mul_add_nat_distrL timeout 20.1s
+326 mul_nat_asso timeout 20.1s
+327 mul_nat_Subq_R timeout 20.0s
+328 mul_nat_Subq_L timeout 20.0s
+329 mul_nat_0_or_Subq timeout 20.1s
+330 mul_nat_0_inv timeout 20.1s
+331 mul_nat_0m_1n_In timeout 20.1s
+332 nat_le1_cases timeout 20.0s
+334 Pi_nat_0 timeout 20.0s
+335 Pi_nat_S timeout 20.1s
+336 Pi_nat_p timeout 20.1s
+337 Pi_nat_0_inv timeout 20.0s
+339 exp_nat_0 timeout 20.1s
+340 exp_nat_S timeout 20.1s
+341 exp_nat_p timeout 20.1s
+342 exp_nat_1 timeout 20.1s
+343 Subq_Sing0_1 timeout 20.1s
+344 Subq_1_Sing0 timeout 20.1s
+345 eq_1_Sing0 timeout 20.1s
+346 Power_0_Sing_0 timeout 20.1s
+347 equip_finite_Power timeout 20.0s
+348 ZF_closed_E timeout 20.1s
+349 ZF_Union_closed PROVED d=1 19.8s
+350 ZF_Power_closed PROVED d=1 13.6s
+351 ZF_Repl_closed timeout 20.0s
+352 ZF_UPair_closed timeout 20.1s
+353 ZF_Sing_closed timeout 20.1s
+354 ZF_binunion_closed timeout 20.1s
+355 ZF_ordsucc_closed timeout 20.1s
+356 nat_p_UnivOf_Empty timeout 20.1s
+358 omega_nat_p timeout 20.1s
+359 nat_p_omega timeout 20.0s
+360 omega_ordsucc timeout 20.1s
+361 form100_22_v2 timeout 20.0s
+362 form100_22_v3 timeout 20.1s
+363 form100_22_v1 timeout 20.1s
+364 omega_TransSet timeout 20.0s
+365 omega_ordinal timeout 20.1s
+366 ordsucc_omega_ordinal timeout 20.1s
+368 nat_finite timeout 20.1s
+369 finite_ind timeout 20.0s
+370 finite_Empty PROVED d=1 10.0s
+371 Sing_finite timeout 20.0s
+372 adjoin_finite timeout 20.1s
+373 binunion_finite timeout 20.0s
+374 famunion_nat_finite timeout 20.0s
+375 Subq_finite timeout 20.1s
+378 divides_nat_ref timeout 20.1s
+379 divides_nat_tra timeout 20.1s
+381 divides_nat_mulR timeout 20.1s
+382 divides_nat_mulL timeout 20.1s
+383 Pi_nat_divides timeout 20.1s
+385 prime_nat_or_composite_nat timeout 20.0s
+386 prime_nat_divisor_ex timeout 20.0s
+387 nat_1In_not_divides_ordsucc timeout 20.1s
+389 form100_11_infinite_primes timeout 20.0s
+390 atleastp_omega_infinite timeout 20.1s
+391 infinite_remove1 timeout 20.1s
+392 infinite_Finite_Subq_ex timeout 20.0s
+393 infiniteRamsey_lem timeout 20.0s
+394 infiniteRamsey timeout 20.1s
+396 Inj1_eq timeout 20.1s
+397 Inj1I1 timeout 20.1s
+398 Inj1I2 timeout 20.1s
+399 Inj1E timeout 20.1s
+400 Inj1NE1 timeout 20.1s
+401 Inj1NE2 timeout 20.0s
+403 Inj0I timeout 20.1s
+404 Inj0E timeout 20.1s
+406 Unj_eq timeout 20.0s
+407 Unj_Inj1_eq timeout 20.0s
+408 Inj1_inj timeout 20.1s
+409 Unj_Inj0_eq timeout 20.1s
+410 Inj0_inj timeout 20.1s
+411 Inj0_0 timeout 20.0s
+412 Inj0_Inj1_neq timeout 20.1s
+414 Inj0_setsum timeout 20.1s
+415 Inj1_setsum timeout 20.0s
+416 setsum_Inj_inv timeout 20.1s
+417 Inj0_setsum_0L timeout 20.0s
+418 Inj1_setsum_1L timeout 20.1s
+421 Inj0_pair_0_eq timeout 20.0s
+422 Inj1_pair_1_eq timeout 20.1s
+423 pairI0 timeout 20.1s
+424 pairI1 timeout 20.1s
+425 pairE timeout 20.1s
+426 pairE0 timeout 20.1s
+427 pairE1 timeout 20.0s
+428 proj0I timeout 20.1s
+429 proj0E timeout 20.1s
+430 proj1I timeout 20.1s
+431 proj1E timeout 20.1s
+432 proj0_pair_eq timeout 20.0s
+433 proj1_pair_eq timeout 20.1s
+435 Sigma_eta_proj0_proj1 timeout 20.1s
+436 proj0_Sigma timeout 20.1s
+437 proj1_Sigma timeout 20.1s
+438 pair_Sigma timeout 20.1s
+439 pair_Sigma_E1 timeout 20.1s
+440 Sigma_E timeout 20.1s
+443 lamI timeout 20.1s
+444 lamE timeout 20.1s
+445 apI timeout 20.0s
+446 apE timeout 20.0s
+447 beta timeout 20.1s
+448 proj0_ap_0 timeout 20.0s
+449 proj1_ap_1 timeout 20.0s
+450 pair_ap_0 timeout 20.1s
+451 pair_ap_1 timeout 20.1s
+452 ap0_Sigma timeout 20.0s
+453 ap1_Sigma timeout 20.0s
+455 pair_p_I timeout 20.0s
+456 Subq_2_UPair01 timeout 20.1s
+457 tuple_pair timeout 20.0s
+459 PiI timeout 20.0s
+460 lam_Pi timeout 20.0s
+461 ap_Pi timeout 20.0s
+463 pair_tuple_fun timeout 20.0s
+464 tuple_2_0_eq exit -15 14.9s
+465 tuple_2_1_eq exit -15 13.3s
+466 ReplEq_setprod_ext exit -15 9.6s
+467 lamI2 exit -15 5.7s
