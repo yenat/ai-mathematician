@@ -50,12 +50,19 @@ def run_chunk(todo, a, tag):
     """Prove todo [(index, name)]; returns rows in the same order."""
     with open(os.path.join(HERE, "prove.metta"), encoding="utf-8") as f:
         text = f.read()
+    if a.hints:  # (Hints name (...)) lists, imported into &lib next to the library
+        imports = "".join(f'!(import! &lib "{h}")\n' for h in a.hints.split(","))
+        text = text.replace('!(import! &lib "lib_order.metta")\n',
+                            '!(import! &lib "lib_order.metta")\n' + imports)
+    if a.no_cases:
+        text = text.replace("!(bc:load &lib)\n", "!(bc:load &lib)\n!(add-atom &kb (NoCases))\n")
     rows = []
     while todo:
         prog = os.path.join(HERE, "_run_%s.metta" % tag)
         names = " ".join(n for _, n in todo)
         with open(prog, "w", encoding="utf-8") as f:
-            f.write(text + f"\n!(prove-all ({names}) {a.depth} {a.fuel})\n")
+            call = "prove-all-hinted" if a.hints else "prove-all"
+            f.write(text + f"\n!({call} ({names}) {a.depth} {a.fuel})\n")
         t0 = time.time()
         stop = None
         try:
@@ -98,15 +105,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="lo", type=int, default=0)
     ap.add_argument("--to", dest="hi", type=int, default=10**9)
+    ap.add_argument("--no-cases", action="store_true", help="hints without the case split (v5)")
+    ap.add_argument("--names", default="", help="comma-separated theorem names (instead of --from/--to)")
     ap.add_argument("--depth", type=int, default=4)
     ap.add_argument("--fuel", type=int, default=1000)
     ap.add_argument("--chunk", type=int, default=25)
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--runtime", choices=("petta", "cetta"), default="petta")
+    ap.add_argument("--hints", default="", help="comma-separated hint files, e.g. "
+                    "results/hints_auto_part0.metta,results/hints_auto_part1.metta")
     ap.add_argument("--cap", type=int, default=300, help="safety limit, seconds per theorem")
     ap.add_argument("--out", default=os.path.join(HERE, "results", "bc.jsonl"))
     a = ap.parse_args()
-    todo = [(i, n) for i, n in theorems() if a.lo <= i <= a.hi]
+    only = set(a.names.split(",")) if a.names else None
+    todo = [(i, n) for i, n in theorems()
+            if (n in only if only else a.lo <= i <= a.hi)]
     chunks = [todo[k:k + a.chunk] for k in range(0, len(todo), a.chunk)]
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     won = total = 0

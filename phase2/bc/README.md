@@ -82,23 +82,46 @@ their types, `((f (: a A)) (: b B))`; `bc:term` reduces it to the λ-term.
 
 ## Results
 
-Full run `results/library_v3.jsonl` (all 999 theorems, on PeTTa, depth ≤ 4,
-1000 goals per theorem, with changes 7 and 8): 171 proved, 808 out of fuel,
-19 failed, 1 crash (In_no2cycle). The MeTTa kernel accepts 171/171 (a test
-that swaps two proofs is rejected 2/2).
+| Run | Proved (kernel-checked) |
+|---|---|
+| `library_v4.jsonl`: no hints | 183 / 999 |
+| `library_v5.jsonl`: with hints (`--hints`, 30 automatic hint lemmas + basic logic rules per theorem, `results/hints_auto_part*.metta`) | 183 / 999 |
+| `library_v6.jsonl`: hints + case split at the top goal, 3000 goals | 192 / 999 |
+| **`library_portfolio.jsonl`: v6, then hints (v5), then no hints (v4)** | **232 / 999** |
+| Earlier MeTTa-only prover (`../metta/results/library_metta_v4.jsonl`, with hints) | 181 |
+| All of the above together | 264 |
 
-The earlier MeTTa-only prover (`../metta/results/library_metta_v4.jsonl`,
-778 theorems attempted, 346 of them stopped by memory) proves 181. Both: 121;
-only this chainer: 50 (12 of them on theorems the earlier run never reached);
-only the earlier prover: 60; together 231. The earlier prover used a hint list
-of 30 chosen lemmas per theorem; this chainer searches the whole library.
+With hints the chainer uses only hinted lemmas as rules (definitions and
+hypotheses stay available), plus two steps that are too broad without hints:
+ex falso (prove `meg_False`, apply it to the goal) and elimination rules with a
+bare-variable conclusion (UPairE, ...) when their first premise matches a
+hypothesis. Hints gain 23 theorems and lose 23 (a needed lemma is missing from
+the list), so the two configurations are complementary; both are
+deterministic, so the portfolio result is the union of the two runs.
 
-Against the first run (`results/library_v2.jsonl`, 550 theorems, before
-changes 7 and 8): 7 gained, 9 lost (In_rec_iii_eq, PNoEq_rel_strict_imv,
-PNo_lenbdd_strict_imv_split, SNoLe_ref, SNoS_I2, bijI, bij_surj, injI,
-neq_0_ordsucc): argument unfolding adds branches, and these now run out of
-fuel. The tests (`test_bc.metta`, 6 of them) all pass; `no-capture` fails
-with change 8 switched off.
+Changes after v6 (2026-12-06), measured on the 232 portfolio theorems and
+the 32 that only the earlier prover proves, not yet in a full run:
+
+- an unfolded definition is β-normalised in full, not only at the head: an
+  η-long argument such as `famunion X (λ y. F y)` left a redex inside
+  `Repl X (λ x. (λ y. F y) x)` that no rule conclusion unifies with;
+- at the top goal of a round whose head is not a definition (`In`, `eq`),
+  generic rules (conclusion `(In $x $Y)`) come after unfolding an argument;
+- chaining rules (a premise with the conclusion's head and a new variable as
+  a direct argument, such as the middle set M of `Subq_tra`; 75 rules) come
+  after the apply and unfold steps, before unfolding an argument: tried
+  first, `Subq_tra` filled M with every set the search could build;
+- `run.py --names a,b,...` runs only those theorems, and `--no-cases` gives
+  hints without the case split (the v5 setting, needed for the portfolio).
+
+Result: famunionI, ReplSepI and binintersect_Subq_eq_1 proved
+(kernel-checked); of the 232, 231 kept at the same budgets (SNoCutP_L_0 now
+needs 3157 goals, budget 3000): 234 / 999.
+
+Everything runs on PeTTa: the prover, the hint computation (`hints_petta.metta`,
+`hints_all.metta`; same lists as the CeTTa version) and the kernel check
+(`kernel_petta.metta`, `verify.py`; `check_library_petta.metta` re-checks all
+1160 library declarations in 30 s). Tests: `test_bc.metta`, 6/6.
 
 ## Runtime
 

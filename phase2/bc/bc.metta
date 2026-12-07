@@ -100,31 +100,44 @@
          ())))
 
 ;; Does the symbol $h occur free in $t ($s: the binder names in scope)?
-(= (bc:free-in $h $s $t)
-   (case (bc:kind $t)
-     ((Atom (if (== $t $h) (if (== (bc:member $h $s) True) False True) False))
-      (Pi (let (∀ (: $x $A) $B) $t (bc:or (bc:free-in $h $s $A) (bc:free-in $h (cons-atom $x $s) $B))))
-      (Lam (let (λ (: $x $A) $B) $t (bc:or (bc:free-in $h $s $A) (bc:free-in $h (cons-atom $x $s) $B))))
-      ($other (bc:free-in-list $h $s $t)))))
-(= (bc:free-in-list $h $s $t)
-   (if (== $t ()) False
-     (bc:or (bc:free-in $h $s (car-atom $t)) (bc:free-in-list $h $s (cdr-atom $t)))))
+;; Depth-limited: PeTTa's unification has no occurs check, so a bad match can
+;; build a cyclic term; past depth 2000 the term counts as escaping (rejected).
+(= (bc:free-in $h $s $t) (bc:free-in-d $h $s $t 2000))
+(= (bc:free-in-d $h $s $t $n)
+   (if (<= $n 0) True
+     (case (bc:kind $t)
+       ((Atom (if (== $t $h) (if (== (bc:member $h $s) True) False True) False))
+        (Pi (let (∀ (: $x $A) $B) $t
+              (bc:or (bc:free-in-d $h $s $A (- $n 1)) (bc:free-in-d $h (cons-atom $x $s) $B (- $n 1)))))
+        (Lam (let (λ (: $x $A) $B) $t
+               (bc:or (bc:free-in-d $h $s $A (- $n 1)) (bc:free-in-d $h (cons-atom $x $s) $B (- $n 1)))))
+        ($other (bc:free-in-list $h $s $t (- $n 1)))))))
+(= (bc:free-in-list $h $s $t $n)
+   (if (<= $n 0) True
+     (if (== $t ()) False
+       (bc:or (bc:free-in-d $h $s (car-atom $t) $n) (bc:free-in-list $h $s (cdr-atom $t) (- $n 1))))))
 (= (bc:or $a $b) (if (== $a True) True $b))
 
 ;; A closed proof term: no MeTTa variables, and every _bk bound.
-(= (bc:closed? $t) (bc:closed $t ()))
-(= (bc:closed $t $s)
-   (case (bc:kind $t)
-     ((Atom (if (bc:var? $t) False
-              (if (== (get-metatype $t) Symbol)
-                  (if (== (bc:member $t $s) True) True
-                    (if (== (collapse (match &self (Level $d $t) $d)) ()) True False))
-                  True)))
-      (Pi (let (∀ (: $x $A) $B) $t (bc:and (bc:closed $A $s) (bc:closed $B (cons-atom $x $s)))))
-      (Lam (let (λ (: $x $A) $B) $t (bc:and (bc:closed $A $s) (bc:closed $B (cons-atom $x $s)))))
-      ($other (bc:closed-list $t $s)))))
-(= (bc:closed-list $t $s)
-   (if (== $t ()) True (bc:and (bc:closed (car-atom $t) $s) (bc:closed-list (cdr-atom $t) $s))))
+;; Depth-limited like bc:free-in: a cyclic term (no occurs check) is not closed.
+(= (bc:closed? $t) (bc:closed $t () 5000))
+(= (bc:closed $t $s $n)
+   (if (<= $n 0) False
+     (case (bc:kind $t)
+       ((Atom (if (bc:var? $t) False
+                (if (== (get-metatype $t) Symbol)
+                    (if (== (bc:member $t $s) True) True
+                      (if (== (collapse (match &self (Level $d $t) $d)) ()) True False))
+                    True)))
+        (Pi (let (∀ (: $x $A) $B) $t
+              (bc:and (bc:closed $A $s (- $n 1)) (bc:closed $B (cons-atom $x $s) (- $n 1)))))
+        (Lam (let (λ (: $x $A) $B) $t
+               (bc:and (bc:closed $A $s (- $n 1)) (bc:closed $B (cons-atom $x $s) (- $n 1)))))
+        ($other (bc:closed-list $t $s (- $n 1)))))))
+(= (bc:closed-list $t $s $n)
+   (if (<= $n 0) False
+     (if (== $t ()) True
+       (bc:and (bc:closed (car-atom $t) $s $n) (bc:closed-list (cdr-atom $t) $s (- $n 1))))))
 (= (bc:and $a $b) (if (== $a True) $b False))
 
 ;; Number of unbound variables in a term.
@@ -175,9 +188,27 @@
      (bc:unfold-with $t $body)))
 (= (bc:unfold-with $t $body)
    (let $u 0
-     (bc:whnf (if (== (bc:kind $t) App)
-                  (bc:apply (bc:open $body) (cdr-atom $t))
-                  (bc:open $body)))))
+     (bc:nf (if (== (bc:kind $t) App)
+                (bc:apply (bc:open $body) (cdr-atom $t))
+                (bc:open $body)))))
+
+;; β-normal form: redexes under binders and in arguments are reduced too.  An
+;; η-long argument such as (λ y. F y) substituted into a definition leaves
+;; ((λ y. F y) x) inside it, which no rule conclusion (F x) unifies with
+;; (famunionI: (famunion X (λ y. F y)) unfolds to Union (Repl X (λ x. (λ y. F y) x))).
+(= (bc:nf $t)
+   (let $w (bc:whnf $t)
+     (case (bc:kind $w)
+       ((Atom $w)
+        (Pi (let (∀ (: $x $A) $B) $w (∀ (: $x (bc:nf $A)) (bc:nf $B))))
+        (Lam (let (λ (: $x $A) $B) $w (λ (: $x (bc:nf $A)) (bc:nf $B))))
+        (Arrow (let (-> $A $B) $w (-> (bc:nf $A) (bc:nf $B))))
+        (Ann (let (: $x $A) $w (: (bc:nf $x) (bc:nf $A))))
+        (App (let $l (bc:nf-list $w)
+               (if (== (bc:kind (car-atom $l)) Lam) (bc:nf $l) $l)))
+        ($other $w)))))
+(= (bc:nf-list $t)
+   (if (== $t ()) () (cons-atom (bc:nf (car-atom $t)) (bc:nf-list (cdr-atom $t)))))
 
 (= (bc:before $i) (match &kb (Target $j) (< $i $j)))
 
@@ -275,14 +306,76 @@
 ;; whose conclusion is a bare variable (FalseE, or and ex elimination, ...)
 ;; fit every goal; they are used only with (UseFlex) in &kb.  Hypotheses are
 ;; always used, eliminating meg_or, ex, meg_False through their definitions.
-(= (bc:heads $env $g)
+(= (bc:heads $env $g $cs)
    (let $e (superpose $env) (let (: $x $U) $e (: $x (bc:open $U)))))
-(= (bc:heads $env $g)
-   (let* (($h (bc:head $g)) ($cs (bc:costs)) ($c (superpose $cs)))
-     (match &kb (Rule $h $c $i $n $g $T) (if (bc:before $i) (: $n $T) (empty)))))
-(= (bc:heads $env $g)
+(= (bc:heads $env $g $cs)
+   (let* (($h (bc:head $g)) ($c (superpose $cs)))
+     (match &kb (Rule $h $c $i $n $g $T) (if (bc:allowed $i $n) (: $n $T) (empty)))))
+(= (bc:heads $env $g $cs)
    (match &kb (UseFlex)
-     (match &kb (Rule Flex $c $i $n $C $T) (if (bc:before $i) (: $n $T) (empty)))))
+     (match &kb (Rule Flex $c $i $n $C $T) (if (bc:allowed $i $n) (: $n $T) (empty)))))
+
+
+;; Case analysis (elimination rules whose conclusion is a bare variable:
+;; UPairE, binunionE', ex elimination, ...).  They fit every goal, so they are
+;; used only with hints, only hinted ones, only when their first proof premise
+;; (x ∈ {y, z} for UPairE) matches a hypothesis, and only at the top goal of a
+;; deepening round: tried at every subgoal they split the same hypothesis
+;; again and again.  The cases are then proved by the ordinary steps.
+(= (bc:goal $env $d $k $prf $thrm)
+   (if (== (collapse (match &kb (HintMode) x)) ()) (empty)
+     (if (== (bc:cases-off?) True) (empty)
+     (if (== $k (bc:root-k))
+         (let* (($fuel (bc:tick))
+                ((: $h $T) (bc:case-rules $env))
+                (($pf $args) (bc:peel $h $T $thrm ()))
+                ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d $k $args))))
+           (: $pf $thrm))
+         (empty)))))
+;; (NoCases) in &kb turns the case split off (run.py --no-cases: the v5 setting).
+(= (bc:cases-off?) (if (== (collapse (match &kb (NoCases) x)) ()) False True))
+(= (bc:case-rules $env)
+   (let $hd (superpose (Flex meg_or ex))
+     (match &kb (Rule $hd $c $i $n $C $T)
+       (if (bc:allowed $i $n)
+           (if (== (bc:premise-in-env? $env $T) True) (: $n $T) (empty))
+           (empty)))))
+;; Does some proof premise of rule type $T match a hypothesis?
+(= (bc:premise-in-env? $env $T)
+   (case (bc:kind $T)
+     ((Arrow (let (-> $A $B) $T
+               (if (== (bc:env-has? $env $A) True) True (bc:premise-in-env? $env $B))))
+      (Pi (let (∀ (: $x $A) $B) $T
+            (if (== (bc:type? $A) True) (bc:premise-in-env? $env $B)
+              (if (== (bc:env-has? $env $A) True) True (bc:premise-in-env? $env $B)))))
+      ($o False))))
+(= (bc:first-proof-premise $T)
+   (case (bc:kind $T)
+     ((Arrow (let (-> $A $B) $T $A))
+      (Pi (let (∀ (: $x $A) $B) $T (if (== (bc:type? $A) True) (bc:first-proof-premise $B) $A)))
+      ($o NoPremise))))
+(= (bc:env-has? $env $P)
+   (if (== $P NoPremise) False
+    (if (bc:var? $P) False        ; a bare premise (orIL's A) matches anything: not a case split
+     (if (== (collapse (let $e (superpose $env) (let (: $h $A) $e (let $A $P x)))) ()) False True))))
+
+;; Hints: with (HintMode) in &kb, only lemmas with a (Hint name) atom are used
+;; as rules; definitions and hypotheses are always available.
+(= (bc:allowed $i $n) (if (bc:before $i) (bc:hinted $n) False))
+(= (bc:hinted $n)
+   (if (== (collapse (match &kb (HintMode) x)) ()) True
+     (if (== (collapse (match &kb (Hint $n) x)) ()) False True)))
+(= (bc:set-hints $names)
+   (let* (($old (collapse (match &kb (Hint $x) (remove-atom &kb (Hint $x)))))
+          ($mode (collapse (match &kb (HintMode) (remove-atom &kb (HintMode)))))
+          ($on (add-atom &kb (HintMode))))
+     (bc:add-hints $names)))
+(= (bc:hints-off)
+   (let $mode (collapse (match &kb (HintMode) (remove-atom &kb (HintMode)))) ok))
+(= (bc:add-hints $l)
+   (if (== $l ()) ok
+     (let* (($h (car-atom $l)) ($x (add-atom &kb (Hint $h))))   ; add-atom does not evaluate
+       (bc:add-hints (cdr-atom $l)))))
 
 ;; Is $A a type (an argument of type $A is a term, not a proof)?
 (= (bc:type? $A)
@@ -359,6 +452,7 @@
    (let $gone (collapse (match &kb (Fuel $k) (remove-atom &kb (Fuel $k))))
      (add-atom &kb (Fuel $n))))
 (= (bc:fuel) (match &kb (Fuel $n) $n))
+(= (bc:fuel-left) (match &kb (Fuel $n) (if (> $n 0) ok (empty))))
 
 ;; Eigenvariable condition: the variables the goal had before the intro of
 ;; _bd ($vs, now bound or not) must not have been bound to terms using _bd,
@@ -371,7 +465,8 @@
 ;; free, as the KB and environment matches are in the reference bc.
 (= (bc:goal $env $d $k $prf $thrm)
    (let* (($fuel (bc:tick))
-          ((: $h $T) (bc:heads $env $thrm))
+          ((: $h $T) (bc:heads $env $thrm
+                       (if (== (bc:args-unfoldable? $k $thrm) True) (bc:costs-specific) (bc:costs))))
           (($pf $args) (bc:peel $h $T $thrm ()))
           ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d $k $args))))
      (: $pf $thrm)))
@@ -381,12 +476,23 @@
           ((: $p $G) (bc $env $d $k (: $prf $g2))))
      (bc:alpha $d $bv (: $p $thrm))))
 
+;; Ex falso, with hints only: prove meg_False (= ∀ P. P) one level deeper and
+;; apply it to the goal.  Without hints, rules ending in False are never
+;; offered for other goals (they would fit every goal).
+(= (bc:goal $env $d $k $prf $thrm)
+   (if (== (collapse (match &kb (HintMode) x)) ()) (empty)
+     (if (== $thrm meg_False) (empty)
+       (let* (((S $k1) $k)
+              ((: $p $F) (bc $env $d $k1 (: $q meg_False))))
+         (: ($p (: $thrm Prop)) $thrm)))))
+
 ;; Unfolding a goal opens the binders inside the definition to variables;
 ;; unification may rename them (α) but not instantiate them: a bound
 ;; variable unified with an outside term changes the proposition (PNoLe
-;; with its arguments swapped matched PNoLe the other way round).  So the
-;; binder variables must still be distinct variables, or eigenvariables of
-;; later intros, after the proof.
+;; with its arguments swapped matched PNoLe the other way round).  So each
+;; binder variable must still be a variable, or the eigenvariable of a later
+;; intro, after the proof.  Two binders may get the same name: binders in
+;; separate scopes, such as the two (λ y. In y x) of SNoLe x x, are both _b1.
 (= (bc:alpha $d $bv $result) (if (== (bc:distinct-binders? $d $bv) True) $result (empty)))
 (= (bc:binders $t)
    (case (bc:kind $t)
@@ -404,7 +510,7 @@
    (if (== $xs ()) True
      (let* (($h (car-atom $xs)) ($r (cdr-atom $xs)))
        (if (== (bc:binder-ok? $d $h) True)
-           (if (== (bc:memq $h $r) True) False (bc:distinct-binders? $d $r))
+           (bc:distinct-binders? $d $r)
            False))))
 ;; Still a variable, or the eigenvariable of an intro made after the unfold
 ;; (a level >= the depth $d of the unfolded goal).
@@ -416,18 +522,52 @@
          False)))
 (= (bc:memq $x $xs)
    (if (== $xs ()) False (if (== $x (car-atom $xs)) True (bc:memq $x (cdr-atom $xs)))))
+;; Chaining rules (see bc:chain?): after the apply and unfold steps, before
+;; unfolding an argument (SNoS_I2 needs SNoS_I before SNoS_ is unfolded).
+(= (bc:goal $env $d $k $prf $thrm)
+   (let* (($fuel (bc:fuel-left))   ; the goal was counted by the apply clause
+          ($h0 (bc:head $thrm)) ($cs (bc:costs-chain)) ($c (superpose $cs))
+          ((: $h $T) (match &kb (Rule $h0 $c $i $n $thrm $T)
+                       (if (bc:allowed $i $n) (: $n $T) (empty))))
+          (($pf $args) (bc:peel $h $T $thrm ()))
+          ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d $k $args))))
+     (: $pf $thrm)))
 ;; A goal whose head is not a definition (In, eq, ...): unfold one definition
 ;; at the head of an argument instead, as (In x (Sing x)) -> (In x (UPair x x)).
+;; Only at the top goal of a deepening round (depth bound = (RootK k) in &kb):
+;; tried at every subgoal, it spent the goal budget of theorems the plain rules prove.
 (= (bc:goal $env $d $k $prf $thrm)
-   (if (== (bc:kind $thrm) App)
-       (if (== (let $hd (bc:head $thrm) (collapse (match &kb (Def $i $hd $b) x))) ())
-           (let* (($as (bc:unfold-args (cdr-atom $thrm)))
-                  ($g2 (cons-atom (car-atom $thrm) $as))
-                  ($bv (bc:var-list (bc:binders $g2)))
-                  ((: $p $G) (bc $env $d $k (: $prf $g2))))
-             (bc:alpha $d $bv (: $p $thrm)))
-           (empty))
+   (if (== (bc:args-unfoldable? $k $thrm) True)
+       (let* (($as (bc:unfold-args (cdr-atom $thrm)))
+              ($g2 (cons-atom (car-atom $thrm) $as))
+              ($bv (bc:var-list (bc:binders $g2)))
+              ((: $p $G) (bc $env $d $k (: $prf $g2))))
+         (bc:alpha $d $bv (: $p $thrm)))
        (empty)))
+(= (bc:args-unfoldable? $k $thrm)
+   (if (== (bc:kind $thrm) App)
+       (if (== $k (bc:root-k))
+           (== (let $hd (bc:head $thrm) (collapse (match &kb (Def $i $hd $b) x))) ())
+           False)
+       False))
+;; At such a goal the generic rules, whose conclusion (In $x $Y) fits every
+;; In goal, come after the unfold: before it they spent the whole budget of
+;; famunionI, which the unfold (famunion -> Union (Repl ..)) turns into
+;; UnionI + ReplI.
+(= (bc:goal $env $d $k $prf $thrm)
+   (if (== (bc:args-unfoldable? $k $thrm) True)
+       (let* (($fuel (bc:fuel-left))   ; the goal was counted by the apply clause
+              ($h0 (bc:head $thrm)) ($cs (bc:costs-generic)) ($c (superpose $cs))
+              ((: $h $T) (match &kb (Rule $h0 $c $i $n $thrm $T)
+                           (if (bc:allowed $i $n) (: $n $T) (empty))))
+              (($pf $args) (bc:peel $h $T $thrm ()))
+              ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d $k $args))))
+         (: $pf $thrm))
+       (empty)))
+(= (bc:root-k) (match &kb (RootK $k) $k))
+(= (bc:set-root-k $k)
+   (let $gone (collapse (match &kb (RootK $x) (remove-atom &kb (RootK $x))))
+     (add-atom &kb (RootK $k))))
 ;; The argument list with exactly one argument unfolded, each choice in turn.
 (= (bc:unfold-args $as)
    (if (== $as ()) (empty)
@@ -475,15 +615,20 @@
 ;; library position.
 ;; Each rule carries a cost, and bc tries rules cheapest first: fewer
 ;; premises first, and a conclusion with at most one symbol, such as
-;; (In $x $Y), which fits every goal of its head, after the others.
+;; (In $x $Y), which fits every goal of its head, after the others (odd
+;; costs; at a goal whose arguments may be unfolded, after that unfold).
 ;; (Space matches come in no fixed order, so the order is by query.)
 (= (bc:load $lib)
    (let $n (collapse (match $lib (Order $i $name $kind) (bc:load-one $lib $i $name $kind)))
      (size-atom $n)))
-(= (bc:costs) (0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38))
+;; Generic rules (a conclusion with at most one symbol) have odd costs.
+(= (bc:costs) (0 2 4 6 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39))
+(= (bc:costs-specific) (0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38))
+(= (bc:costs-generic) (9 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39))
+(= (bc:costs-chain) (100 102 104 106 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139))
 (= (bc:cost $R $C)
    (let* (($p (bc:npremises $R)) ($c (bc:nsyms $C)))
-     (+ (* 2 (if (> $p 15) 15 $p)) (if (<= $c 1) 8 0))))
+     (+ (* 2 (if (> $p 15) 15 $p)) (if (<= $c 1) 9 0))))
 (= (bc:npremises $T)
    (case (bc:kind $T)
      ((Arrow (let (-> $A $B) $T (+ 1 (bc:npremises $B))))
@@ -506,8 +651,32 @@
    (if (== (bc:type? $T) True)
        (add-atom &kb (Const $i $name $T))
        (let* (($R (bc:open $T))
-              ($C (bc:concls-of (bc:conclusion $R))) ($h (bc:head $C)) ($cost (bc:cost $R $C)))
+              ($C (bc:concls-of (bc:conclusion $R))) ($h (bc:head $C))
+              ($cost0 (bc:cost $R $C))
+              ($cost (if (== (bc:chain? $R $C) True) (+ 100 $cost0) $cost0)))
          (add-atom &kb (Rule $h $cost $i $name $C $R)))))  ; add-atom does not evaluate
+;; A chaining rule (Subq_tra, eq_i_tra, ...): a premise with the conclusion's
+;; head and, as a direct argument, a variable the conclusion does not fix: the middle set M
+;; of Subq A M -> Subq M B -> Subq A B.  Every rule of that head fits such a
+;; premise, so these rules come after unfolding the goal (cost + 100).
+(= (bc:chain? $R $C)
+   (let $h (bc:head $C)
+     (if (== $h Flex) False (bc:chain-prem? $R $h (bc:vars $C)))))
+(= (bc:chain-prem? $T $h $cv)
+   (case (bc:kind $T)
+     ((Arrow (let (-> $A $B) $T
+               (if (== (bc:chain-one? $A $h $cv) True) True (bc:chain-prem? $B $h $cv))))
+      (Pi (let (∀ (: $x $A) $B) $T
+            (if (== (bc:type? $A) True) (bc:chain-prem? $B $h $cv)
+              (if (== (bc:chain-one? $A $h $cv) True) True (bc:chain-prem? $B $h $cv)))))
+      ($o False))))
+(= (bc:chain-one? $A $h $cv)
+   (if (== (bc:head $A) $h)
+       (if (== (bc:kind $A) App) (bc:some-new? (bc:var-list (cdr-atom $A)) $cv) False)
+       False))
+(= (bc:some-new? $vs $cv)
+   (if (== $vs ()) False
+     (if (== (bc:memq (car-atom $vs) $cv) True) (bc:some-new? (cdr-atom $vs) $cv) True)))
 ;; The conclusions a rule offers: its own, either side of an iff or meg_and,
 ;; and those reached by unfolding (meg_not X offers meg_False); a bare
 ;; variable only if the conclusion itself is one.  Each shares the rule's
