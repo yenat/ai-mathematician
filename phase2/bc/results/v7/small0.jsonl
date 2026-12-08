@@ -1,0 +1,20 @@
+{"name": "add_nat_0R", "index": 302, "status": "fuel", "depth": 4, "goals": 2000, "chunk_secs": 31.5, "proved": false}
+{"name": "Pi_nat_0", "index": 334, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 31.5, "proved": false}
+{"name": "exp_nat_0", "index": 339, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 31.5, "proved": false}
+{"name": "omega_nat_p", "index": 358, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 31.5, "proved": false}
+{"name": "nat_p_omega", "index": 359, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 31.5, "proved": false}
+{"name": "omega_ordsucc", "index": 360, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 29.2, "proved": false}
+{"name": "Inj1NE2", "index": 401, "status": "proved", "depth": 3, "goals": 388, "chunk_secs": 29.2, "proof": "(\u03bb (: _b0 set) (Inj1_eq _b0 (\u03bb (: _b1 set) (\u03bb (: _b2 set) (meg_not (In _b2 (Sing meg_Empty))))) (\u03bb (: _b1 (In (binunion (Sing meg_Empty) (Repl _b0 Inj1)) (Sing meg_Empty))) (In_irref (binunion (Sing meg_Empty) (Repl _b0 Inj1)) (binunionI1 (Sing meg_Empty) (Repl _b0 Inj1) (binunion (Sing meg_Empty) (Repl _b0 Inj1)) _b1)))))", "proved": true, "kernel": "ok"}
+{"name": "Inj0_0", "index": 411, "status": "fuel", "depth": 4, "goals": 2000, "chunk_secs": 29.2, "proved": false}
+{"name": "SNoLev_prop", "index": 569, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 29.2, "proved": false}
+{"name": "SNoL_SNoS_", "index": 619, "status": "proved", "depth": 1, "goals": 138, "chunk_secs": 29.2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (In _b1 (SNoL _b0))) (andEL (In _b1 (SNoS_ (SNoLev _b0))) ((\u03bb (: _b3 set) (SNoLt _b3 _b0)) _b1) (SepE (SNoS_ (SNoLev _b0)) (\u03bb (: _b3 set) (SNoLt _b3 _b0)) _b1 _b2)))))", "proved": true, "kernel": "ok"}
+{"name": "omega_nonneg", "index": 649, "status": "fuel", "depth": 4, "goals": 2000, "chunk_secs": 53.7, "proved": false}
+{"name": "SNo_eps_SNoS_omega", "index": 682, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 53.7, "proved": false}
+{"name": "nonneg_abs_SNo", "index": 825, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 53.7, "proved": false}
+{"name": "exp_SNo_nat_0", "index": 961, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 53.7, "proved": false}
+{"name": "div_SNo_0_num", "index": 1044, "status": "fuel", "depth": 1, "goals": 2000, "chunk_secs": 53.7, "proved": false}
+{"name": "real_0", "index": 1071, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 56.0, "proved": false}
+{"name": "SNoCutP_SNoCut_omega", "index": 1083, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 56.0, "proved": false}
+{"name": "form100_22_real_uncountable_equip", "index": 1106, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 56.0, "proved": false}
+{"name": "form100_22_real_uncountable", "index": 1107, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 56.0, "proved": false}
+{"name": "Subq_int_SNoS_omega", "index": 1109, "status": "fuel", "depth": 2, "goals": 2000, "chunk_secs": 56.0, "proved": false}

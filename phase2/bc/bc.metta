@@ -175,7 +175,8 @@
 (= (bc:whnf $t)
    (if (== (bc:kind $t) App)
        (let $h (car-atom $t)
-         (if (== (bc:kind $h) Lam) (bc:whnf (bc:apply (bc:open $h) (cdr-atom $t))) $t))
+         (if (== (bc:kind $h) Lam) (bc:whnf (bc:apply (bc:open $h) (cdr-atom $t)))
+           (if (== (bc:kind $h) App) (bc:whnf (bc:append $h (cdr-atom $t))) $t)))
        $t))
 
 ;; One δ step at the head, then head β; empty if the head is not a definition.
@@ -188,9 +189,9 @@
      (bc:unfold-with $t $body)))
 (= (bc:unfold-with $t $body)
    (let $u 0
-     (bc:nf (if (== (bc:kind $t) App)
+     (bc:eta (bc:nf (if (== (bc:kind $t) App)
                 (bc:apply (bc:open $body) (cdr-atom $t))
-                (bc:open $body)))))
+                (bc:open $body))))))
 
 ;; β-normal form: redexes under binders and in arguments are reduced too.  An
 ;; η-long argument such as (λ y. F y) substituted into a definition leaves
@@ -205,10 +206,44 @@
         (Arrow (let (-> $A $B) $w (-> (bc:nf $A) (bc:nf $B))))
         (Ann (let (: $x $A) $w (: (bc:nf $x) (bc:nf $A))))
         (App (let $l (bc:nf-list $w)
-               (if (== (bc:kind (car-atom $l)) Lam) (bc:nf $l) $l)))
+               (if (== (bc:kind (car-atom $l)) Lam) (bc:nf $l)
+                 ;; ((f a) b) -> (f a b): a contracted predicate (bij X X), applied
+                 (if (== (bc:kind (car-atom $l)) App) (bc:append (car-atom $l) (cdr-atom $l)) $l))))
         ($other $w)))))
 (= (bc:nf-list $t)
    (if (== $t ()) () (cons-atom (bc:nf (car-atom $t)) (bc:nf-list (cdr-atom $t)))))
+
+;; η-contraction: (λ (: y A) (F .. y)) with y not in F .. becomes (F ..).  The
+;; library states predicates η-long, SepI ends in (Sep X (λ y. P y)): only
+;; contracted to (Sep X P) does it unify with (Sep X (λ v. nIn v Y)), binding
+;; P to the λ, and its premise (P x) then β-reduces to (nIn x Y).  Applied to
+;; rule types and definitions at load, to goals and to unfolded terms.
+(= (bc:eta $t)
+   (case (bc:kind $t)
+     ((Atom $t)
+      (Lam (let (λ (: $x $A) $B) $t (bc:eta-lam $x (bc:eta $A) (bc:eta $B))))
+      (Pi (let (∀ (: $x $A) $B) $t (∀ (: $x (bc:eta $A)) (bc:eta $B))))
+      (Arrow (let (-> $A $B) $t (-> (bc:eta $A) (bc:eta $B))))
+      (Ann (let (: $x $A) $t (: (bc:eta $x) (bc:eta $A))))
+      ($other (bc:eta-list $t)))))
+(= (bc:eta-list $t)
+   (if (== $t ()) () (cons-atom (bc:eta (car-atom $t)) (bc:eta-list (cdr-atom $t)))))
+(= (bc:eta-lam $x $A $B)
+   (if (== (bc:kind $B) App)
+       (let* (($n (size-atom $B)) ($init (bc:init $B)))
+         (if (== (bc:last $B) $x)
+             (if (== (bc:occurs? $x $init) True) (λ (: $x $A) $B)
+               (if (== $n 2) (car-atom $init) $init))
+             (λ (: $x $A) $B)))
+       (λ (: $x $A) $B)))
+(= (bc:last $xs) (if (== (cdr-atom $xs) ()) (car-atom $xs) (bc:last (cdr-atom $xs))))
+(= (bc:init $xs) (if (== (cdr-atom $xs) ()) () (cons-atom (car-atom $xs) (bc:init (cdr-atom $xs)))))
+(= (bc:occurs? $x $t)
+   (if (== $t $x) True
+     (if (== (get-metatype $t) Expression)
+         (if (== $t ()) False
+           (if (== (bc:occurs? $x (car-atom $t)) True) True (bc:occurs? $x (cdr-atom $t))))
+         False)))
 
 (= (bc:before $i) (match &kb (Target $j) (< $i $j)))
 
@@ -231,7 +266,10 @@
 ;; Declared untyped for PeTTa: its parameter inference loops on bc:peel,
 ;; which passes ($pf (: $p $A)) back to itself (a cyclic inferred type).
 (: bc:peel (-> %Undefined% %Undefined% %Undefined% %Undefined% %Undefined%))
-(= (bc:peel $pf $T $g $bs) (let $T $g ($pf ())))
+(= (bc:peel $pf $T $g $bs)
+   (if (== (collapse (let $T $g x)) ())
+       (let $ok (bc:ho-unify $T $g $bs True (== (bc:head-of $g) eq)) ($pf ()))
+       (let $T $g ($pf ()))))
 (= (bc:peel $pf $T $g $bs) (bc:peel-ho $pf $T $g $bs))
 (= (bc:peel $pf $T $g $bs)
    (case (bc:kind $T)
@@ -277,6 +315,62 @@
                  (empty))
              (empty)))
        (empty)))
+;; Unification with higher-order patterns anywhere inside: a subterm (P a1 .. an),
+;; P a ∀-binder of the rule ($bs) still unbound and a1 .. an closed, unifies with
+;; t by P := λ v1 .. vn. t[ai := vi] (as bc:peel-ho does for a whole conclusion).
+;; SepE's conclusion (meg_and (In x X) (P x)) meets (meg_and (In z X) (In z Y)):
+;; x := z, then P := λ v. In v Y.  Used only where plain unification fails; a
+;; whole conclusion (P a ..) is left to bc:peel-ho ($top).
+(= (bc:ho-unify $p $g $bs $top $dl)
+   (if (bc:var? $p) (bc:bind $p $g)
+     (if (== (get-metatype $p) Expression)
+         (if (== (bc:flex-pattern? $p $bs) True)
+             (if (== $top True) (empty)
+               (let* (($P (car-atom $p)) ($as (cdr-atom $p))
+                      ($m (bc:motive $as (bc:type-in $bs $P) $g)))
+                 (if (== (bc:body-of $m) $g) (empty)    ; abstracts nothing
+                   (bc:bind $P $m))))
+             (if (== (get-metatype $g) Expression)
+                 (bc:ho-unify-app $p $g $bs $dl)
+                 (if (bc:var? $g) (bc:bind $g $p) (empty))))
+         (if (bc:var? $g) (bc:bind $g $p) (let $p $g ok)))))
+;; Two applications.  A β-redex the earlier bindings made ((λ ..) a) is
+;; reduced first; two different constant heads meet by one δ step on either
+;; side when that gives the other's head, inside eq goals only ($dl; lazy δ: nat_primrec_S's
+;; (f n (nat_primrec z f n)) with f := λ a b. mul_nat x b meets
+;; (mul_nat x (exp_nat x n)), exp_nat x n being nat_primrec 1 .. n).
+(= (bc:ho-unify-app $p $g $bs $dl)
+   (let $hp (car-atom $p)
+     (if (== (bc:kind $hp) Lam) (bc:ho-unify (bc:whnf $p) $g $bs False $dl)
+       (let $hg (car-atom $g)
+         (if (== (bc:same-or-flex? $hp $hg) True)
+             (if (== (size-atom $p) (size-atom $g)) (bc:ho-unify-list $p $g $bs $dl) (empty))
+             (if (== $dl False) (empty) (let $g2 (bc:unfold $g)
+               (if (== (bc:head-of $g2) $hp) (bc:ho-unify $p $g2 $bs False $dl)
+                 (let $p2 (bc:unfold $p)
+                   (if (== (bc:head-of $p2) $hg) (bc:ho-unify $p2 $g $bs False $dl) (empty)))))))))))
+(= (bc:same-or-flex? $a $b)
+   (if (bc:var? $a) True
+     (if (bc:var? $b) True
+       (if (== (get-metatype $a) Symbol) (if (== (get-metatype $b) Symbol) (== $a $b) True) True))))
+(= (bc:head-of $t) (if (== (get-metatype $t) Expression) (car-atom $t) $t))
+;; Bind variable $v to $t with an occurs check: PeTTa unifies without one, and a
+;; cyclic term (v := f v) made bc:nvars recurse until the stack filled memory.
+(= (bc:bind $v $t)
+   (if (== $v $t) ok
+     (if (== (bc:occurs? $v $t) True) (empty) (let $v $t ok))))
+(= (bc:ho-unify-list $ps $gs $bs $dl)
+   (if (== $ps ()) ok
+     (let* (($a (bc:ho-unify (car-atom $ps) (car-atom $gs) $bs False $dl)))
+       (bc:ho-unify-list (cdr-atom $ps) (cdr-atom $gs) $bs $dl))))
+(= (bc:flex-pattern? $p $bs)
+   (if (== $p ()) False
+     (let $P (car-atom $p)
+       (if (bc:var? $P)
+           (if (== (bc:nvars (cdr-atom $p)) 0)
+               (case (collapse (bc:type-in $bs $P)) ((() False) ($o True)))
+               False)
+           False))))
 (= (bc:type-in $bs $x)
    (if (== $bs ()) (empty)
      (let (($y $A) $r) ((car-atom $bs) (cdr-atom $bs))
@@ -306,12 +400,12 @@
 ;; whose conclusion is a bare variable (FalseE, or and ex elimination, ...)
 ;; fit every goal; they are used only with (UseFlex) in &kb.  Hypotheses are
 ;; always used, eliminating meg_or, ex, meg_False through their definitions.
-(= (bc:heads $env $g $cs)
+(= (bc:heads $env $g $cs $k)
    (let $e (superpose $env) (let (: $x $U) $e (: $x (bc:open $U)))))
-(= (bc:heads $env $g $cs)
+(= (bc:heads $env $g $cs $k)
    (let* (($h (bc:head $g)) ($c (superpose $cs)))
      (match &kb (Rule $h $c $i $n $g $T) (if (bc:allowed $i $n) (: $n $T) (empty)))))
-(= (bc:heads $env $g $cs)
+(= (bc:heads $env $g $cs $k)
    (match &kb (UseFlex)
      (match &kb (Rule Flex $c $i $n $C $T) (if (bc:allowed $i $n) (: $n $T) (empty)))))
 
@@ -466,15 +560,56 @@
 (= (bc:goal $env $d $k $prf $thrm)
    (let* (($fuel (bc:tick))
           ((: $h $T) (bc:heads $env $thrm
-                       (if (== (bc:args-unfoldable? $k $thrm) True) (bc:costs-specific) (bc:costs))))
+                       (if (== (bc:args-unfoldable? $k $thrm) True) (bc:costs-specific) (bc:costs)) $k))
           (($pf $args) (bc:peel $h $T $thrm ()))
           ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d $k $args))))
      (: $pf $thrm)))
+;; eq is a definition, so the argument unfold below skips its goals, yet lemmas
+;; conclude eq goals of the unfolded arguments (mul_nat_0R: mul_nat x 0 is
+;; nat_primrec 0 .. 0, nat_primrec_0's form).  At the top goal, and only eq
+;; lemmas applied to the unfolded goal: a full search below it spent the
+;; budget of eq theorems the plain rules prove.
+(= (bc:goal $env $d $k $prf $thrm)
+   (if (== (bc:eq-unfoldable? $k $thrm) True)
+       (let* (($as (bc:unfold-args (cdr-atom $thrm)))
+              ($g2 (cons-atom eq $as))
+              ($fuel (bc:fuel-left))
+              ($cs (bc:costs-specific)) ($c (superpose $cs))
+              ((: $h $T) (match &kb (Rule eq $c $i $n $C $T)    ; eq lemmas only (peel: lazy δ)
+                           (if (bc:allowed $i $n) (: $n $T) (empty))))
+              (($pf $args) (bc:peel $h $T $g2 ()))
+              ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d $k $args))))
+         (: $pf $thrm))
+       (empty)))
+(= (bc:eq-unfoldable? $k $thrm)
+   (if (== (bc:kind $thrm) App)
+       (if (== (bc:head $thrm) eq) (== $k (bc:root-k)) False)
+       False))
 (= (bc:goal $env $d $k $prf $thrm)
    (let* (($g2 (bc:unfold $thrm))
           ($bv (bc:var-list (bc:binders $g2)))
           ((: $p $G) (bc $env $d $k (: $prf $g2))))
      (bc:alpha $d $bv (: $p $thrm))))
+
+;; A hypothesis that is the goal up to unfolding one argument, on either side
+;; (z ∈ binintersect X Y closes z ∈ Sep X (λ v. In v Y), the premise of SepE).
+;; Conversion: the proof is the hypothesis.  At any depth, and free; binders
+;; opened by the unfold may only be renamed (bc:alpha).
+(= (bc:goal $env $d $k $prf $thrm)
+   (if (== (bc:kind $thrm) App)
+       (let* (($e (superpose $env)) ((: $h $U) $e))
+         (if (== (bc:kind $U) App)
+             (if (== (car-atom $U) (car-atom $thrm))
+                 (superpose
+                   ((let* (($U2 (cons-atom (car-atom $U) (bc:unfold-args (cdr-atom $U))))
+                           ($bv (bc:var-list (bc:binders $U2))))
+                      (let $U2 $thrm (bc:alpha $d $bv (: $h $thrm))))
+                    (let* (($G2 (cons-atom (car-atom $thrm) (bc:unfold-args (cdr-atom $thrm))))
+                           ($bv (bc:var-list (bc:binders $G2))))
+                      (let $G2 $U (bc:alpha $d $bv (: $h $thrm))))))
+                 (empty))
+             (empty)))
+       (empty)))
 
 ;; Ex falso, with hints only: prove meg_False (= ∀ P. P) one level deeper and
 ;; apply it to the goal.  Without hints, rules ending in False are never
@@ -564,6 +699,68 @@
               ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d $k $args))))
          (: $pf $thrm))
        (empty)))
+;; Rewriting with an equation lemma, with (Rewrite) in &kb (run.py --rewrite;
+;; meant with hints: every eq lemma fits some subterm).  eq is
+;; Leibniz: (eq T a b) = ∀ Q. Q a b -> Q b a.  A subterm s of the goal M(s)
+;; that is an instance of the lemma's a: with Q := λ u v. M(v) the lemma maps
+;; M(b) to M(a), so the new goal is M(b); an instance of b: Q := λ u v. M(u)
+;; maps M(a) to M(b).  mul_nat_1R: x * 1 = x -> x + x * 0 = x (mul_nat_SR)
+;; -> x + 0 = x (mul_nat_0R), closed by add_nat_0R.  One depth step.
+(= (bc:goal $env $d (S $k) $prf $thrm)
+   (if (== (collapse (match &kb (Rewrite) x)) ()) (empty)
+     ;; a goal with metavariables could unify into a cyclic term (no occurs check)
+     (if (> (bc:nvars $thrm) 0) (empty)
+     (let* (($fuel (bc:tick))
+            ($cs (bc:costs-specific)) ($c (superpose $cs))
+            ((: $h $T) (match &kb (Rule eq $c $i $n $C $T)
+                         (if (bc:allowed $i $n) (: $n $T) (empty))))
+            (($pf $args) (bc:peel $h $T (eq $Ty $a $b) ()))
+            ($dir (superpose (ab ba)))
+            (($from $to) (if (== $dir ab) ($a $b) ($b $a)))
+            ($ok1 (if (bc:var? $from) (empty) ok))
+            ($s (bc:sub $thrm))
+            ($ok2 (let $from $s ok))
+            ($ok3 (if (== (bc:nvars $to) 0) ok (empty)))
+            ($G2 (bc:replace $s $to $thrm))
+            ($ok4 (if (== $G2 $thrm) (empty) ok))
+            ($u (bc:fresh)) ($v (bc:fresh))
+            ($Q (if (== $dir ab)
+                    (λ (: $u $Ty) (λ (: $v $Ty) (bc:replace $s $v $thrm)))
+                    (λ (: $u $Ty) (λ (: $v $Ty) (bc:replace $s $u $thrm)))))
+            ($ok5 (if (== (bc:fixed? $args) True) ok (bc:args $env $d $k $args)))
+            ((: $p2 $G3) (bc $env $d $k (: $prf2 $G2))))
+       (: (($pf (: $Q (-> $Ty (-> $Ty Prop)))) (: $p2 $G2)) $thrm)))))
+;; Each subterm (an application) of $t, nondeterministically.
+(= (bc:sub $t) (if (== (get-metatype $t) Expression) (if (== $t ()) (empty) $t) (empty)))
+(= (bc:sub $t)
+   (if (== (get-metatype $t) Expression)
+       (if (== $t ()) (empty) (let $e (bc:elem $t) (bc:sub $e)))
+       (empty)))
+(= (bc:elem $t) (if (== $t ()) (empty) (car-atom $t)))
+(= (bc:elem $t) (if (== $t ()) (empty) (bc:elem (cdr-atom $t))))
+;; Rules whose conclusion has an inner (P x) pattern (HoRule, see bc:add),
+;; matched through bc:ho-unify: last of all, and only at the top goal of a
+;; round, with hints only (without, every such rule of the library fits), with
+;; premises closed by hypotheses only.  Among the ordinary rules, or
+;; with a full search below, these head-only matches spent the budget (PNoEq_tra_:
+;; 1231 goals before, none in 12000).
+(= (bc:goal $env $d $k $prf $thrm)
+   (if (== (bc:root-hinted? $k) True)
+       (let* (($fuel (bc:fuel-left))
+              ($h0 (bc:head $thrm)) ($cs (bc:costs)) ($c (superpose $cs))
+              ((: $h $T) (match &kb (HoRule $h0 $c $i $n $C $T)
+                           (if (bc:allowed $i $n)
+                               (if (== (collapse (let $C $thrm x)) ()) (: $n $T) (empty))
+                               (empty))))
+              (($pf $args) (bc:peel $h $T $thrm ()))
+              ;; premises only from hypotheses and free steps (depth bound Z): SepE's
+              ;; z ∈ Sep X P comes straight from a hypothesis; deeper premises
+              ;; spent the round's budget
+              ($ok (if (== (bc:fixed? $args) True) ok (bc:premises $env $d (S Z) $args))))
+         (: $pf $thrm))
+       (empty)))
+(= (bc:root-hinted? $k)
+   (if (== $k (bc:root-k)) (if (== (collapse (match &kb (HintMode) x)) ()) False True) False))
 (= (bc:root-k) (match &kb (RootK $k) $k))
 (= (bc:set-root-k $k)
    (let $gone (collapse (match &kb (RootK $x) (remove-atom &kb (RootK $x))))
@@ -645,16 +842,33 @@
    (match $lib (= $name $P) (match $lib (: $P $T) (bc:add $i $name $T))))
 (= (bc:load-one $lib $i $name definition)
    (match $lib (= $name $B)
-     (let $d (add-atom &kb (Def $i $name $B))
+     (let* (($B2 (bc:eta $B)) ($d (add-atom &kb (Def $i $name $B2))))
        (match $lib (: $B $T) (bc:add $i $name $T)))))
 (= (bc:add $i $name $T)
    (if (== (bc:type? $T) True)
        (add-atom &kb (Const $i $name $T))
-       (let* (($R (bc:open $T))
+       (let* (($R (bc:eta (bc:open $T)))
               ($C (bc:concls-of (bc:conclusion $R))) ($h (bc:head $C))
               ($cost0 (bc:cost $R $C))
               ($cost (if (== (bc:chain? $R $C) True) (+ 100 $cost0) $cost0)))
-         (add-atom &kb (Rule $h $cost $i $name $C $R)))))  ; add-atom does not evaluate
+         (let $r (add-atom &kb (Rule $h $cost $i $name $C $R))  ; add-atom does not evaluate
+           (if (== (bc:inner-flex? $C) True) (add-atom &kb (HoRule $h $cost $i $name $C $R)) $r)))))
+;; Does a conclusion contain (P a ..), P a variable, below its top?  Such a rule
+;; (SepE: meg_and (In x X) (P x)) only unifies with a goal through bc:ho-unify,
+;; so it is also looked up by its head alone (HoRule).
+(= (bc:inner-flex? $C)
+   (if (== (get-metatype $C) Expression)
+       (if (== $C ()) False (bc:inner-flex-list? (cdr-atom $C)))
+       False))
+(= (bc:inner-flex-list? $l)
+   (if (== $l ()) False
+     (let $a (car-atom $l)
+       (if (== (bc:flex-app? $a) True) True
+         (if (== (bc:inner-flex? $a) True) True (bc:inner-flex-list? (cdr-atom $l)))))))
+(= (bc:flex-app? $a)
+   (if (== (get-metatype $a) Expression)
+       (if (== $a ()) False (bc:var? (car-atom $a)))
+       False))
 ;; A chaining rule (Subq_tra, eq_i_tra, ...): a premise with the conclusion's
 ;; head and, as a direct argument, a variable the conclusion does not fix: the middle set M
 ;; of Subq A M -> Subq M B -> Subq A B.  Every rule of that head fits such a

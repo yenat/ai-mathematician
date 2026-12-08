@@ -54,6 +54,8 @@ def run_chunk(todo, a, tag):
         imports = "".join(f'!(import! &lib "{h}")\n' for h in a.hints.split(","))
         text = text.replace('!(import! &lib "lib_order.metta")\n',
                             '!(import! &lib "lib_order.metta")\n' + imports)
+    if a.rewrite:
+        text = text.replace("!(bc:load &lib)\n", "!(bc:load &lib)\n!(add-atom &kb (Rewrite))\n")
     if a.no_cases:
         text = text.replace("!(bc:load &lib)\n", "!(bc:load &lib)\n!(add-atom &kb (NoCases))\n")
     rows = []
@@ -61,8 +63,11 @@ def run_chunk(todo, a, tag):
         prog = os.path.join(HERE, "_run_%s.metta" % tag)
         names = " ".join(n for _, n in todo)
         with open(prog, "w", encoding="utf-8") as f:
-            call = "prove-all-hinted" if a.hints else "prove-all"
-            f.write(text + f"\n!({call} ({names}) {a.depth} {a.fuel})\n")
+            if a.widen:
+                f.write(text + f"\n!(prove-all-widen ({names}) {a.depth} {a.fuel} ({a.widen.replace(',', ' ')}))\n")
+            else:
+                call = "prove-all-hinted" if a.hints else "prove-all"
+                f.write(text + f"\n!({call} ({names}) {a.depth} {a.fuel})\n")
         t0 = time.time()
         stop = None
         try:
@@ -107,6 +112,8 @@ def main():
     ap.add_argument("--to", dest="hi", type=int, default=10**9)
     ap.add_argument("--no-cases", action="store_true", help="hints without the case split (v5)")
     ap.add_argument("--names", default="", help="comma-separated theorem names (instead of --from/--to)")
+    ap.add_argument("--rewrite", action="store_true", help="rewrite with eq lemmas (use with hints)")
+    ap.add_argument("--widen", default="", help="hint prefix sizes tried in turn, e.g. 8,16,0 (0 = all)")
     ap.add_argument("--depth", type=int, default=4)
     ap.add_argument("--fuel", type=int, default=1000)
     ap.add_argument("--chunk", type=int, default=25)

@@ -1,0 +1,18 @@
+{"name": "Repl_Empty", "index": 93, "status": "fuel", "depth": 2, "goals": 3000, "chunk_secs": 37.8, "proved": false}
+{"name": "SingE", "index": 109, "status": "fuel", "depth": 3, "goals": 3000, "chunk_secs": 37.8, "proved": false}
+{"name": "famunion_Empty", "index": 129, "status": "fuel", "depth": 3, "goals": 3000, "chunk_secs": 37.8, "proved": false}
+{"name": "setminus_antimonotone", "index": 220, "status": "fuel", "depth": 2, "goals": 3000, "chunk_secs": 37.8, "proved": false}
+{"name": "ordinal_linear", "index": 246, "status": "fuel", "depth": 2, "goals": 3000, "chunk_secs": 37.8, "proved": false}
+{"name": "If_ii_0", "index": 269, "status": "fuel", "depth": 4, "goals": 3000, "chunk_secs": 37.8, "proved": false}
+{"name": "If_iii_1", "index": 271, "status": "proved", "depth": 4, "goals": 973, "chunk_secs": 30.7, "proof": "(\u03bb (: _b0 Prop) (\u03bb (: _b1 (-> set (-> set set))) (\u03bb (: _b2 (-> set (-> set set))) (\u03bb (: _b3 _b0) (func_ext set (-> set set) (If_iii _b0 _b1 _b2) _b1 (\u03bb (: _b4 set) (func_ext set set (If_iii _b0 _b1 _b2 _b4) (_b1 _b4) (\u03bb (: _b5 set) (eq_i_tra (If_iii _b0 _b1 _b2 _b4 _b5) (If_i _b0 (_b1 _b4 _b5) (_b2 _b4 _b5)) (_b1 _b4 _b5) (set_ext (If_iii _b0 _b1 _b2 _b4 _b5) (If_i _b0 (_b1 _b4 _b5) (_b2 _b4 _b5)) (\u03bb (: _b6 set) (\u03bb (: _b7 (In _b6 (If_iii _b0 _b1 _b2 _b4 _b5))) _b7)) (\u03bb (: _b6 set) (\u03bb (: _b7 (In _b6 (If_i _b0 (_b1 _b4 _b5) (_b2 _b4 _b5)))) _b7))) (If_i_1 _b0 (_b1 _b4 _b5) (_b2 _b4 _b5) _b3 (\u03bb (: _b6 set) (\u03bb (: _b7 set) (eq set _b7 ((_b1 _b4) _b5)))) (\u03bb (: _b6 (-> set (-> set Prop))) (\u03bb (: _b7 (_b6 (_b1 _b4 _b5) (_b1 _b4 _b5))) _b7))))))))))))", "proved": true, "kernel": "ok"}
+{"name": "If_iii_0", "index": 272, "status": "fuel", "depth": 4, "goals": 3000, "chunk_secs": 30.7, "proved": false}
+{"name": "mul_nat_1R", "index": 320, "status": "crash", "chunk_secs": 30.7, "proved": false}
+{"name": "mul_nat_0L", "index": 322, "status": "crash", "chunk_secs": 24.5, "proved": false}
+{"name": "exp_nat_S", "index": 340, "status": "proved", "depth": 1, "goals": 29, "chunk_secs": 16.0, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (\u03bb (: _b2 (nat_p _b1)) (nat_primrec_S (ordsucc meg_Empty) (\u03bb (: _b3 set) (mul_nat _b0)) _b1 _b2))))", "proved": true, "kernel": "ok"}
+{"name": "Subq_1_Sing0", "index": 344, "status": "fuel", "depth": 2, "goals": 3000, "chunk_secs": 16.0, "proved": false}
+{"name": "omega_ordinal", "index": 365, "status": "fuel", "depth": 3, "goals": 3000, "chunk_secs": 36.2, "proved": false}
+{"name": "Inj1I2", "index": 398, "status": "fuel", "depth": 3, "goals": 3000, "chunk_secs": 36.2, "proved": false}
+{"name": "pair_ap_0", "index": 450, "status": "proved", "depth": 1, "goals": 33, "chunk_secs": 36.2, "proof": "(\u03bb (: _b0 set) (\u03bb (: _b1 set) (proj0_ap_0 (setsum _b0 _b1) (\u03bb (: _b2 set) (\u03bb (: _b3 set) (eq set _b2 _b0))) (proj0_pair_eq _b0 _b1))))", "proved": true, "kernel": "ok"}
+{"name": "lamI2", "index": 467, "status": "fuel", "depth": 2, "goals": 3000, "chunk_secs": 36.2, "proved": false}
+{"name": "SNoS_SNoLev", "index": 613, "status": "fuel", "depth": 2, "goals": 3000, "chunk_secs": 36.2, "proved": false}
+{"name": "SNoR_I", "index": 624, "status": "fuel", "depth": 2, "goals": 3000, "chunk_secs": 36.2, "proved": false}

@@ -1,0 +1,3 @@
+{"name": "mul_nat_1R", "index": 320, "status": "proved", "depth": 2, "goals": 388, "chunk_secs": 22.2, "proof": "(\u03bb (: _b0 set) (mul_nat_SR _b0 meg_Empty nat_0 (\u03bb (: _b1 set) (\u03bb (: _b2 set) (eq set _b2 _b0))) (mul_nat_0R _b0 (\u03bb (: _b1 set) (\u03bb (: _b2 set) (eq set (add_nat _b0 _b2) _b0))) (add_nat_0R _b0))))", "proved": true, "kernel": "ok"}
+{"name": "mul_nat_0L", "index": 322, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 22.2, "proved": false}
+{"name": "Inj1I2", "index": 398, "status": "fuel", "depth": 3, "goals": 2000, "chunk_secs": 22.2, "proved": false}
